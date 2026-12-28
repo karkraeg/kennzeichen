@@ -30,7 +30,7 @@ Der Befehl arbeitet die Pakete in `aufgaben/` in Wellen ab und verteilt sie an d
 | `aufgaben/` | Arbeitspakete mit Abnahmekriterien |
 | `data/` | Quellen und fertig gebaute Stammdaten |
 | `src/`, `migrations/`, `tests/` | lauffähiges Grundgerüst |
-| `deploy/` | Dockerfile, Compose mit Traefik, Sicherung |
+| `deploy/` | Dockerfile, Compose für den Betrieb hinter Caddy, Sicherung |
 | `.claude/` | Agenten und Befehl |
 
 ## Was schon läuft
