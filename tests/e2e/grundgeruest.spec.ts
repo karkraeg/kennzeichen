@@ -7,7 +7,7 @@ test('Hülle und Daten funktionieren ohne Netz', async ({ page, context }) => {
   await page.reload();
   await context.setOffline(true);
   await page.goto('/steckbrief?k=QLB');
-  await expect(page.getByRole('heading', { name: 'Steckbrief' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Quedlinburg' })).toBeVisible();
   const n = await page.evaluate(async () => (await (await fetch('/daten/kuerzel.json')).json()).length);
   expect(n).toBeGreaterThan(700);
 });

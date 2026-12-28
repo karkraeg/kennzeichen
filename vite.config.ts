@@ -25,5 +25,6 @@ export default defineConfig({
       }
     })
   ],
-  test: { include: ['tests/unit/**/*.test.ts'] }
+  // Nacheinander, weil parallele Testdateien die Zeitmessungen verfälschen.
+  test: { include: ['tests/unit/**/*.test.ts'], fileParallelism: false }
 });
