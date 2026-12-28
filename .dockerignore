@@ -4,7 +4,8 @@ build
 .svelte-kit
 static/daten
 var
-docs
+docs/*
+!docs/testvektoren
 aufgaben
 tests
 .claude
