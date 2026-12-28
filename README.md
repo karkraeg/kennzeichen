@@ -2,39 +2,35 @@
 
 Deutsche Kfz-Kürzel auf Autofahrten sammeln: Karte, Punkte nach Seltenheit, Steckbriefe, Erfolge, Satzspiel. Offline nutzbar, selbst gehostet.
 
-![Karte](docs/mockups/png/01-karte.png)
+## Entwickeln
 
-## Umsetzen lassen
-
-Voraussetzungen auf dem Server: Node ab 22.17, npm, git, Claude Code, für das Ausrollen Docker mit Compose.
+Node ab 22.17.
 
 ```sh
-unzip kennzeichen-pwa.zip && cd kennzeichen-pwa     # enthält das Git-Repo
-npm ci && npm run build && npm test                # muss grün sein, bevor es losgeht
-claude
+npm ci
+npm run build && npm run check && npm test
+npm run test:e2e        # vorher: npx playwright install chromium
 ```
 
-In Claude Code dann:
+## Betreiben
 
-```
-/umsetzen
+Mit Docker Compose hinter einem Reverse Proxy, der HTTPS übernimmt (Beispiel: `deploy/Caddyfile.beispiel`).
+
+```sh
+cp deploy/.env.example deploy/.env      # Domain eintragen
+docker compose -f deploy/compose.yml up -d --build
+docker compose -f deploy/compose.yml exec app node scripts/konto.mjs anlegen <Name>
 ```
 
-Der Befehl arbeitet die Pakete in `aufgaben/` in Wellen ab und verteilt sie an die Agenten in `.claude/agents/`. Nach einem Abbruch genügt derselbe Befehl, der Stand steht in `aufgaben/STATUS.md`. Mit `/umsetzen 2` läuft nur Welle 2.
+Sicherung der Datenbank: `deploy/sicherung.sh <Zielordner>`.
 
 ## Inhalt
 
 | Ordner | Inhalt |
 | --- | --- |
-| `docs/` | Spezifikation, Entscheidungen, Testvektoren, Mockups |
-| `aufgaben/` | Arbeitspakete mit Abnahmekriterien |
-| `data/` | Quellen und fertig gebaute Stammdaten |
-| `src/`, `migrations/`, `tests/` | lauffähiges Grundgerüst |
-| `deploy/` | Dockerfile, Compose für den Betrieb hinter Caddy, Sicherung |
-| `.claude/` | Agenten und Befehl |
+| `src/`, `migrations/` | App und Server |
+| `data/` | Quellen und gebaute Stammdaten |
+| `tests/` | Unit- und Browsertests |
+| `deploy/` | Dockerfile, Compose, Sicherung |
 
-## Was schon läuft
-
-Build, Typprüfung, Datenbank mit Migration, Kontoverwaltung per Kommandozeile, Service Worker mit Offline-Test, alle Stammdaten. Was noch fehlt, steht in `aufgaben/`.
-
-Lizenzen der Daten: `LIZENZEN.md`.
+Lizenzen der Daten und Schriften: `LIZENZEN.md`.
