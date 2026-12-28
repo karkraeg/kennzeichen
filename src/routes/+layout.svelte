@@ -19,8 +19,6 @@
   let { children } = $props();
   let gestartet = $state(false);
 
-  // Die Musterseite (bis AP-10) kommt ohne Konto und Zustand aus.
-  const muster = $derived(page.url.pathname === '/entwurf');
   const anmeldung = $derived(page.url.pathname === '/anmelden');
 
   // Unten nur auf Seiten mit Leiste: Anderswo läge der Hinweis über Knöpfen, und Neuladen träfe eine Eingabe.
@@ -39,11 +37,11 @@
   });
 
   $effect(() => {
-    if (gestartet && !zustand.konto && !anmeldung && !muster) void goto('/anmelden', { replace: true });
+    if (gestartet && !zustand.konto && !anmeldung) void goto('/anmelden', { replace: true });
   });
 </script>
 
-{#if anmeldung || muster}
+{#if anmeldung}
   {@render children()}
 {:else if zustand.fehler}
   <main class="ohne-daten">

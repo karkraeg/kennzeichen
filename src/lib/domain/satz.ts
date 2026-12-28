@@ -51,7 +51,8 @@ export function zufallsschild(kuerzel: readonly { code: string }[], gesammelt: I
   const menge = new Set(gesammelt);
   const eigene = alle.filter((c) => menge.has(c));
   const code = waehlen(eigene.length && zufall() < 0.8 ? eigene : alle);
-  // Auch Kürzel und Buchstabe zusammen dürfen keine verbotene Folge bilden (S-S, N-S, K-Z).
-  const rest = zufall() < 0.8 ? waehlen(PAARE) : waehlen(ALPHABET.filter((b) => !VERBOTEN.includes(code + b)));
+  // Auch über die Grenze darf keine verbotene Folge entstehen (S SG, K ZI, H JN).
+  const passt = (rest: string) => !VERBOTEN.includes(code.slice(-1) + rest.charAt(0));
+  const rest = waehlen((zufall() < 0.8 ? PAARE : ALPHABET).filter(passt));
   return `${code} ${rest}`;
 }

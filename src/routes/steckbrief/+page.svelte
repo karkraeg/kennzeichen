@@ -121,10 +121,18 @@
             <p>{ortstext.text}</p>
           {/if}
           {#if !kuerzel.haupt}
-            <p>{kuerzel.code} ist ein Altkennzeichen. Der Kreis heißt heute {aufzaehlung(kreise.map(kreisName))}.</p>
+            <!-- GRI, ROS: Der Ort selbst liegt heute nicht in dem Kreis, der das Kürzel führt -->
+            {#if kuerzel.gemeinde && !kuerzel.kreise.includes(kuerzel.gemeinde.slice(0, 5))}
+              <p>{kuerzel.code} ist ein Altkennzeichen. Zugeteilt wird es heute für {aufzaehlung(kreise.map(kreisName))}.</p>
+            {:else}
+              <p>{kuerzel.code} ist ein Altkennzeichen. Der Kreis heißt heute {aufzaehlung(kreise.map(kreisName))}.</p>
+            {/if}
           {/if}
           {#if ortstext}
-            <a class="quelle" href={ortstext.url} target="_blank" rel="noopener noreferrer">Wikipedia, CC BY-SA 4.0</a>
+            <p class="quellen">
+              <a class="quelle" href={ortstext.url} target="_blank" rel="noopener noreferrer">Wikipedia</a>,
+              <a class="quelle" href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+            </p>
           {/if}
         </section>
       {/if}
@@ -176,8 +184,8 @@
 <style>
   main { display: flex; flex-direction: column; min-height: 100dvh; }
   .kopf { position: relative; display: flex; flex-direction: column; min-height: 336px; padding: calc(16px + env(safe-area-inset-top)) 20px 24px; background: var(--gelb); }
-  /* hält die Überschrift unter der Lagekarte */
-  .oben { min-height: 164px; }
+  /* hält die Überschrift unter der Lagekarte, auch wenn sie mehrere Zeilen braucht: 18 px + 202 px Karte */
+  .oben { min-height: 208px; }
   .schildplatz { display: flex; margin-top: 12px; }
   .lage { position: absolute; right: 14px; top: 18px; }
   h1 {
@@ -197,7 +205,8 @@
   section { display: flex; flex-direction: column; gap: 10px; }
   h2 { margin: 0; font: 700 25px/1.1 var(--schrift-schild); }
   section p { margin: 0; font-size: 17px; line-height: 1.45; }
-  .quelle { display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; margin: -10px 0; font-size: 14px; color: var(--blau); }
+  section .quellen { display: flex; align-items: center; gap: 4px; margin: -10px 0; font-size: 14px; }
+  .quelle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--blau); }
   .schilder { display: flex; flex-wrap: wrap; gap: 10px; }
   .letzte {
     display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: -4px 0 -8px; padding: 0;

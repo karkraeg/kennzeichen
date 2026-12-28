@@ -39,7 +39,7 @@ test('100.000 Zufallsschilder sind gültig und nie verboten', () => {
     const schild = zufallsschild(kuerzel, i % 2 ? gesammelt : [], zufall);
     const [code, rest, ...mehr] = schild.split(' ');
     if (mehr.length || !codes.has(code!) || !/^[A-Z]{1,2}$/.test(rest!)) expect.fail(schild);
-    if (VERBOTEN.includes(rest!) || VERBOTEN.includes(code!) || VERBOTEN.includes(code! + rest!)) expect.fail(schild);
+    if (VERBOTEN.includes(rest!) || VERBOTEN.includes(code!) || VERBOTEN.includes(code!.slice(-1) + rest![0])) expect.fail(schild);
     if (rest!.length === 2) zwei++;
     if (i % 2 && gesammelt.includes(code!)) ausGesammelt++;
   }

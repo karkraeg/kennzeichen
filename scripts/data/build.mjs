@@ -82,6 +82,9 @@ const karte = (p) => ({ x: +(k0.x + (p.lon - k0.lon) * kx).toFixed(1), y: +(k0.y
 const kuerzel = zeilen.map((r) => {
   const code = r['Unterscheidungszeichen'], land = r['Bundesland.Name'];
   const ags = zuordnen(r.StadtOderKreis, r['Fußnoten'], land);
+  // Ist das Kürzel nur in einem seiner Kreise Hauptkürzel, gibt dieser Name, Lage und Ortstext (ZW: Zweibrücken)
+  const nur = hauptNur.get(code)?.[0];
+  if (ags.includes(nur)) ags.sort((a, b) => Number(b === nur) - Number(a === nur));
   const bezug = kreisById.get(ags[0]);
   const istHaupt = haupt.has(code);
   let ort = null, punkt = null, altkreis = null, gemeinde = null;
@@ -147,6 +150,7 @@ if (fs.existsSync(new URL('quellen/ortstexte/ortstexte.json', root))) write('ort
 else write('ortstexte.json', {});
 write('meta.json', { version: JSON.parse(read('manuell/version.json')).version, kuerzel: kuerzel.length, kreise: kreise.length, quellen: [
   { was: 'Kürzelliste', text: 'openpotato/kfz-kennzeichen, ODbL 1.0, nach KBA', url: 'https://github.com/openpotato/kfz-kennzeichen' },
+  { was: 'Einwohnerzahlen', text: 'jgehrcke/covid-19-germany-gae, MIT, verändert', url: 'https://github.com/jgehrcke/covid-19-germany-gae' },
   { was: 'Kreisgrenzen', text: `${quelle.attribution}, dl-de/by-2-0, verändert`, url: quelle.sourceUrl },
   { was: 'Historische Kreise', text: '© GeoBasis-DE / BKG, dl-de/by-2-0, verändert', url: 'https://github.com/MichaelKreil/verwaltungsgebiete' } ] });
 if (process.argv.includes('--bericht')) {

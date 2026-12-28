@@ -180,7 +180,7 @@
             <span class="stand">{v.zaehler ? `${v.zaehler}×` : 'neu'}</span>
           </button>
         {:else}
-          {#if eingabe}<p role="status">Dieses Kürzel gibt es nicht.</p>{/if}
+          {#if eingabe}<p role="status">Dieses Kürzel gibt es nicht.</p>{:else}<p>Tippe die Buchstaben vor der Plakette ein.</p>{/if}
         {/each}
       </div>
 
@@ -237,7 +237,7 @@
     flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent; text-align: center;
     font: 600 114px/1 var(--schrift-schild); letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinte);
   }
-  input::placeholder { color: var(--stufe-0); }
+  input::placeholder { color: color-mix(in srgb, var(--text-3) 75%, var(--flaeche)); }
   /* Platz für mindestens zwei Zeilen, damit der Knopf beim Tippen nicht springt */
   .vorschlaege { display: flex; flex-direction: column; min-height: 122px; margin-top: 16px; }
   .vorschlag {

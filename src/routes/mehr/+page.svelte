@@ -182,7 +182,8 @@
 
   <h2>Quellen</h2>
   <p class="quellen">
-    {#each meta?.quellen ?? [] as q (q.was)}{q.was}: {q.text}.{' '}{/each}Ortstexte: Wikipedia, CC BY-SA 4.0.
+    {#each meta?.quellen ?? [] as q (q.was)}{q.was}: {q.text}.{' '}{/each}Ortstexte: Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+    Schriften: Barlow, <a href="/lizenzen/barlow-ofl.txt" target="_blank">SIL Open Font License 1.1</a>.
   </p>
 
   <div class="unten">
@@ -219,6 +220,7 @@
   .wann { flex: 1; min-width: 0; font-size: 16px; }
   .weg { color: var(--text-3); text-decoration: line-through; }
   h2 + .quellen { margin-top: -2px; }
+  .quellen a { display: inline-block; padding: 11px 0; margin: -11px 0; color: var(--blau); }
   ul + h2 { margin-top: 20px; }
   .quellen { margin-bottom: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
   .unten { margin-top: auto; padding-top: 16px; }

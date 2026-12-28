@@ -260,7 +260,8 @@ test('Steckbrief: Ortstext mit Quelle', async ({ page }) => {
   await starten(page);
   await steckbrief(page, 'QLB');
   await expect(page.getByText('Die Altstadt hat rund 2.000 Fachwerkhäuser.')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Wikipedia, CC BY-SA 4.0' })).toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Quedlinburg');
+  await expect(page.getByRole('link', { name: 'Wikipedia' })).toHaveAttribute('href', 'https://de.wikipedia.org/wiki/Quedlinburg');
+  await expect(page.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', /creativecommons\.org\/licenses\/by-sa\/4\.0/);
   await expect(page.getByText('QLB ist ein Altkennzeichen. Der Kreis heißt heute Landkreis Harz.')).toBeVisible();
   await steckbrief(page, 'HH');
   await expect(page.getByRole('heading', { name: 'Gut zu wissen' })).toHaveCount(0);
