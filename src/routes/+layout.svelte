@@ -22,7 +22,7 @@
   const anmeldung = $derived(page.url.pathname === '/anmelden');
 
   // Unten nur auf Seiten mit Leiste: Anderswo läge der Hinweis über Knöpfen, und Neuladen träfe eine Eingabe.
-  const MIT_LEISTE = new Set(['/', '/sammlung', '/erfolge', '/satzspiel']);
+  const MIT_LEISTE = new Set(['/', '/sammlung', '/erfolge', '/satzspiel', '/raten']);
   let installation = $state.raw<Installation>({ neueVersion: false, weg: null });
   const hinweis = $derived.by(() => {
     if (!zustand.bereit || !zustand.konto || !MIT_LEISTE.has(page.url.pathname)) return null;

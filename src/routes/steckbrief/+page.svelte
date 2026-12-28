@@ -16,6 +16,7 @@
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
   import Lagekarte from '#lib/ui/Lagekarte.svelte';
+  import PunkteErklaerung from '#lib/ui/PunkteErklaerung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
   import Stufenbalken from '#lib/ui/Stufenbalken.svelte';
   // dieselbe Schreibweise wie das Fundort-Feld beim Eintragen
@@ -33,10 +34,12 @@
   // Wer aus der App kommt, geht mit dem Pfeil dorthin zurück, wo er war.
   let ausApp = $state(false);
   let listeOffen = $state(false);
+  let punkteOffen = $state(false);
   afterNavigate(({ from, type }) => {
     if (type === 'enter') start = location.href;
     ausApp = !!from && location.href !== start;
     listeOffen = false;
+    punkteOffen = false;
   });
   function zurueck(e: MouseEvent) {
     if (!ausApp || !(e.target as Element).closest('a')) return;
@@ -113,6 +116,11 @@
         <div><dt>Punkte</dt><dd>{kuerzel.punkte}</dd></div>
         <div><dt>gesehen</dt><dd>{zahl(stand)}×</dd></div>
       </dl>
+
+      <div class="warum">
+        <Knopf art="text" aria-expanded={punkteOffen} onclick={() => (punkteOffen = !punkteOffen)}>Warum {kuerzel.punkte === 1 ? '1 Punkt' : `${kuerzel.punkte} Punkte`}?</Knopf>
+        {#if punkteOffen}<PunkteErklaerung />{/if}
+      </div>
 
       {#if ortstext || !kuerzel.haupt}
         <section>
@@ -202,6 +210,8 @@
   dd small { font-size: 18px; }
   dd.lang { font-size: 34px; line-height: 1; }
   dt { font-size: 14px; color: var(--text-3); }
+  .warum { margin: -16px 0 -8px; }
+  .warum :global(.knopf) { padding: 0; }
   section { display: flex; flex-direction: column; gap: 10px; }
   h2 { margin: 0; font: 700 25px/1.1 var(--schrift-schild); }
   section p { margin: 0; font-size: 17px; line-height: 1.45; }

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Feste Hauptnavigation. Seiten mit Leiste halten unten var(--leiste) frei.
-  type Props = { aktiv?: 'karte' | 'sammlung' | 'erfolge' | 'satzspiel' };
+  type Props = { aktiv?: 'karte' | 'sammlung' | 'erfolge' | 'spiele' };
   let { aktiv }: Props = $props();
 </script>
 
@@ -23,7 +23,7 @@
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
   </a>
   {@render ziel('erfolge', '/erfolge', 'Erfolge')}
-  {@render ziel('satzspiel', '/satzspiel', 'Satzspiel')}
+  {@render ziel('spiele', '/satzspiel', 'Spiele')}
 </nav>
 
 <style>

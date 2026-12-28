@@ -6,6 +6,7 @@
   import { uhrzeit, lokalerTag, zahl, relativeZeit, zeitpunkt } from '#lib/domain/format.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
+  import PunkteErklaerung from '#lib/ui/PunkteErklaerung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
   import { kreisname } from '../eintragen/kreisname.ts';
 
@@ -180,6 +181,9 @@
     </ul>
   {/if}
 
+  <h2>So gibt es Punkte</h2>
+  <div class="karte punkte"><PunkteErklaerung /></div>
+
   <h2>Quellen</h2>
   <p class="quellen">
     {#each meta?.quellen ?? [] as q (q.was)}{q.was}: {q.text}.{' '}{/each}Ortstexte: Wikipedia, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
@@ -202,6 +206,7 @@
     padding: calc(16px + env(safe-area-inset-top)) var(--rand) calc(24px + env(safe-area-inset-bottom));
   }
   .karte { margin: 0; border-radius: 20px; background: var(--flaeche); }
+  .punkte { padding: 14px 16px; }
   dl { padding: 4px 16px; }
   dl div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; font-size: 17px; }
   dt { font-weight: 600; }

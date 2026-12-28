@@ -1,0 +1,24 @@
+<script lang="ts">
+  // Regeln wie in docs/04-spielregeln.md: runden(1 + 4 · log10(1.000.000 / Fahrzeuge))
+  const STUFEN = [['1 Million oder mehr', '1 Punkt'], ['100.000', '5 Punkte'], ['10.000', '9 Punkte'], ['1.000', '13 Punkte']];
+</script>
+
+<div class="erklaerung">
+  <p>Je seltener ein Kennzeichen auf der Straße ist, desto mehr Punkte bringt es: 1 bis 20.</p>
+  <table>
+    <thead><tr><th scope="col">Fahrzeuge</th><th scope="col">Wert</th></tr></thead>
+    <tbody>{#each STUFEN as [fahrzeuge, wert] (wert)}<tr><td>{fahrzeuge}</td><td>{wert}</td></tr>{/each}</tbody>
+  </table>
+  <p>Den vollen Wert gibt es beim ersten Fund. Danach gibt es 1 Punkt für jeden weiteren Tag, an dem du es siehst.</p>
+  <p>M, HH, WI, EU und DN stehen an vielen Miet- und Firmenwagen und bringen immer nur 1 Punkt.</p>
+  <p>Wie viele Fahrzeuge es je Kennzeichen gibt, ist meist geschätzt. Deine Punktzahl steht unter „Mehr“.</p>
+</div>
+
+<style>
+  .erklaerung { font-size: 16px; line-height: 1.45; }
+  p { margin: 0 0 10px; }
+  p:last-child { margin: 0; }
+  table { width: 100%; margin: 0 0 10px; border-collapse: collapse; }
+  th, td { padding: 4px 0; border-bottom: 1px solid var(--linie); text-align: left; }
+  th:last-child, td:last-child { text-align: right; }
+</style>

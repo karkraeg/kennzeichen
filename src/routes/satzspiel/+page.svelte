@@ -7,6 +7,7 @@
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
   import Leiste from '#lib/ui/Leiste.svelte';
+  import Umschalter from '#lib/ui/Umschalter.svelte';
 
   let schild = $state('');
   let woerter = $state<string[]>([]);
@@ -100,6 +101,7 @@
   <Kopf titel="Satzspiel">
     {#snippet aktion()}<Knopf art="filter" onclick={oeffnen}>Neues Schild</Knopf>{/snippet}
   </Kopf>
+  <Umschalter aktiv="satz" />
   <p class="erklaerung">Ein Wort für jeden Buchstaben auf dem Schild.</p>
 
   <div class="woerter" bind:this={liste}>
@@ -139,7 +141,7 @@
     </ul>
   {/if}
 </main>
-<Leiste aktiv="satzspiel" />
+<Leiste aktiv="spiele" />
 
 <!-- Das Blatt selbst bekommt den Fokus, damit die Tastatur nicht sofort „Zufällig“ verdeckt -->
 <!-- svelte-ignore a11y_autofocus -->

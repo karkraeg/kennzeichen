@@ -1,6 +1,6 @@
 # Kennzeichen-PWA
 
-Deutsche Kfz-Kürzel auf Autofahrten sammeln: Karte, Punkte nach Seltenheit, Steckbriefe, Erfolge, Satzspiel. Offline nutzbar, selbst gehostet.
+Deutsche Kfz-Kürzel auf Autofahrten sammeln: Karte, Punkte nach Seltenheit, Steckbriefe, Erfolge, Satzspiel, Ratespiel. Offline nutzbar, selbst gehostet.
 
 ## So sieht es aus
 
