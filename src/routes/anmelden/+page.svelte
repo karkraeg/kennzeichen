@@ -44,7 +44,7 @@
 
 <style>
   main {
-    display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelb);
+    display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelbgrund);
     padding: calc(min(96px, 11.4dvh) + env(safe-area-inset-top)) var(--rand) calc(24px + env(safe-area-inset-bottom));
   }
   .zeichen { display: grid; }

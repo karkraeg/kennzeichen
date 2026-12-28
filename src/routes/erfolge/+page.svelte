@@ -30,7 +30,7 @@
       </div>
     </section>
   {:else}
-    <p class="leer">Noch kein Erfolg. Der erste kommt mit dem ersten Kürzel.</p>
+    <p class="leer">Noch kein Erfolg. Der erste kommt mit dem ersten Kennzeichen.</p>
   {/if}
 
   {#if anzeige.fastGeschafft.length}
@@ -80,7 +80,7 @@
   .zeile > span { white-space: nowrap; }
   small { font-size: 14px; color: var(--text-3); }
   .erreicht-titel { margin: 18px 0 10px; }
-  .erreicht { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; }
+  .erreicht { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 8px; }
   .erreicht li {
     display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center;
     font-size: 14px; font-weight: 500; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere;

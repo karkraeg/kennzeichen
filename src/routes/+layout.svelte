@@ -76,9 +76,9 @@
   .seite { display: contents; }
   /* 18 px: über dem Plus-Knopf der Leiste. Die Seite darunter hält den Platz frei. */
   .hinweis {
-    position: fixed; z-index: 9; left: 12px; right: 12px; bottom: calc(var(--leiste) + env(safe-area-inset-bottom) + 18px);
+    position: fixed; z-index: 9; left: calc(var(--rand) - 8px); right: calc(var(--rand) - 8px); bottom: calc(var(--leiste) + env(safe-area-inset-bottom) + 18px);
     display: flex; overflow: hidden; border-radius: 14px; background: var(--gelb);
-    box-shadow: 0 0 0 2px var(--tinte);
+    box-shadow: 0 0 0 2px var(--tinte); color: var(--auf-gelb);
   }
   .hinweis :global(.meldung) { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; }
   .hinweis button { flex: none; width: 48px; border: 0; padding: 0; display: grid; place-items: center; background: transparent; cursor: pointer; }

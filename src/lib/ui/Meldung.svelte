@@ -34,7 +34,7 @@
 <style>
   .meldung {
     display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 var(--rand);
-    background: var(--gelb); color: var(--tinte); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none;
+    background: var(--gelb); color: var(--auf-gelb); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none;
   }
   .text { flex: 1; min-width: 0; padding: 6px 0; }
   .blau { background: var(--blau); color: var(--flaeche); }

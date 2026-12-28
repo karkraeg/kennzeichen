@@ -29,7 +29,7 @@
 <style>
   nav {
     position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--leiste) + env(safe-area-inset-bottom));
-    padding: 8px 8px 0; background: var(--flaeche); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 8px max(8px, var(--rand) - 16px) 0; background: var(--flaeche); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
     justify-items: center; align-items: start;
   }
   a { text-decoration: none; }
@@ -40,6 +40,6 @@
   .ziel[aria-current='page'] { color: var(--blau); }
   .plus {
     width: 64px; height: 64px; margin-top: -22px; display: grid; place-items: center; border: 3px solid var(--tinte);
-    border-radius: 20px; background: var(--gelb); color: var(--tinte);
+    border-radius: 20px; background: var(--gelb); color: var(--auf-gelb);
   }
 </style>

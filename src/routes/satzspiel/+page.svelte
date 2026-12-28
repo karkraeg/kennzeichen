@@ -62,7 +62,7 @@
     e.preventDefault();
     const gelesen = schildLesen(eingabe);
     if (!gelesen) fehler = 'Schreib es so: OS KA';
-    else if (!zustand.stammdaten!.kuerzel.some((k) => k.code === gelesen.split(' ')[0])) fehler = 'Dieses Kürzel gibt es nicht.';
+    else if (!zustand.stammdaten!.kuerzel.some((k) => k.code === gelesen.split(' ')[0])) fehler = 'Dieses Kennzeichen gibt es nicht.';
     else {
       setzen(gelesen);
       blatt.close();
@@ -187,7 +187,7 @@
     background: color-mix(in srgb, var(--flaeche-2) 70%, var(--flaeche));
   }
   .woerter .richtig { border-color: var(--tinte); }
-  .woerter .richtig span { background: var(--gelb); }
+  .woerter .richtig span { background: var(--gelb); color: var(--auf-gelb); }
   .woerter input { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 14px; background: transparent; font-size: 22px; font-weight: 500; }
   .meldung { min-height: 22px; margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--text-2); }
   main :global(.knopf.behalten) { flex: none; margin-top: 8px; }

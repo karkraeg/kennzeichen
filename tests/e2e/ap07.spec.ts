@@ -58,7 +58,7 @@ const sichtung = (code: string, i: number, tag = '2026-05-01') => ({ code, am: D
 
 test('Erfolge ohne Daten', async ({ page }) => {
   await page.goto('/erfolge');
-  await expect(page.getByText('Noch kein Erfolg. Der erste kommt mit dem ersten Kürzel.')).toBeVisible();
+  await expect(page.getByText('Noch kein Erfolg. Der erste kommt mit dem ersten Kennzeichen.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Fast geschafft' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Schon erreicht' })).toHaveCount(0);
   await inDreiGroessen(page, 'erfolge-leer');
@@ -104,7 +104,7 @@ test('Eigenes Schild eintippen', async ({ page }) => {
     expect(await namen(page)).toBe('OSKA');
   }
   await eintippen(page, 'QQQ AB');
-  await expect(page.getByRole('alert')).toHaveText('Dieses Kürzel gibt es nicht.');
+  await expect(page.getByRole('alert')).toHaveText('Dieses Kennzeichen gibt es nicht.');
   await bild(page, 'satzspiel-blatt');
   await axe(page);
   await page.getByLabel('Buchstaben vom Schild').fill('OSKA');

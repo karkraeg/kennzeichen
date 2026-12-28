@@ -149,7 +149,7 @@ write('erfolge.json', json('manuell/erfolge.json'));
 if (fs.existsSync(new URL('quellen/ortstexte/ortstexte.json', root))) write('ortstexte.json', json('ortstexte/ortstexte.json'));
 else write('ortstexte.json', {});
 write('meta.json', { version: JSON.parse(read('manuell/version.json')).version, kuerzel: kuerzel.length, kreise: kreise.length, quellen: [
-  { was: 'Kürzelliste', text: 'openpotato/kfz-kennzeichen, ODbL 1.0, nach KBA', url: 'https://github.com/openpotato/kfz-kennzeichen' },
+  { was: 'Kennzeichenliste', text: 'openpotato/kfz-kennzeichen, ODbL 1.0, nach KBA', url: 'https://github.com/openpotato/kfz-kennzeichen' },
   { was: 'Einwohnerzahlen', text: 'jgehrcke/covid-19-germany-gae, MIT, verändert', url: 'https://github.com/jgehrcke/covid-19-germany-gae' },
   { was: 'Kreisgrenzen', text: `${quelle.attribution}, dl-de/by-2-0, verändert`, url: quelle.sourceUrl },
   { was: 'Historische Kreise', text: '© GeoBasis-DE / BKG, dl-de/by-2-0, verändert', url: 'https://github.com/MichaelKreil/verwaltungsgebiete' } ] });

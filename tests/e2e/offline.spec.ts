@@ -22,7 +22,7 @@ async function bereit(page: Page) {
 
 async function eintragen(page: Page, ...codes: string[]) {
   await page.goto('/eintragen');
-  const feld = page.getByLabel('Kürzel, ein bis drei Buchstaben');
+  const feld = page.getByLabel('Kennzeichen, ein bis drei Buchstaben');
   for (const code of codes) {
     await feld.fill(code);
     await feld.press('Enter');
@@ -306,8 +306,8 @@ test.describe('Sicherheitsabstände mit Aussparung', () => {
       await pruefen(page, pfad.split('?')[0]!.slice(1) || 'karte');
     }
     await page.goto('/eintragen');
-    await page.getByLabel('Kürzel, ein bis drei Buchstaben').fill('F');
-    await page.getByLabel('Kürzel, ein bis drei Buchstaben').press('Enter');
+    await page.getByLabel('Kennzeichen, ein bis drei Buchstaben').fill('F');
+    await page.getByLabel('Kennzeichen, ein bis drei Buchstaben').press('Enter');
     await expect(page.getByRole('button', { name: 'Nächstes' })).toBeVisible();
     await pruefen(page, 'treffer');
   });

@@ -69,10 +69,10 @@ test('Leere Sammlung: Karte und Sammlung zeigen den Anfang', async ({ page }) =>
   await starten(page);
   await expect(page.getByText('0 gesammelt, 717 noch offen')).toBeVisible();
   await karte(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('0 von 717 Kürzeln');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('0 von 717 Kennzeichen');
   await expect(page.getByRole('link', { name: 'Trag dein erstes Kennzeichen ein' })).toHaveAttribute('href', '/eintragen');
   await expect(page.locator('.karte path[data-stufe]:not([data-stufe="0"])')).toHaveCount(0);
-  await expect(page.getByRole('img', { name: '0 von 717 Kürzeln gesammelt' })).toBeVisible();
+  await expect(page.getByRole('img', { name: '0 von 717 Kennzeichen gesammelt' })).toBeVisible();
   await bild(page, 'karte-leer');
   await page.goto('/sammlung');
   await page.getByRole('button', { name: 'Gesammelt' }).click();
@@ -135,7 +135,7 @@ test('Sammlung: Reihenfolge, Filter und Suche', async ({ page }) => {
   await expect(page.getByText('So viele Punkte bringt der erste Fund')).toBeVisible();
   await bild(page, 'sammlung-fehlt-390');
   await page.getByRole('button', { name: 'Alle' }).click();
-  const suche = page.getByRole('searchbox', { name: 'Suchen nach Kürzel oder Ort' });
+  const suche = page.getByRole('searchbox', { name: 'Suchen nach Kennzeichen oder Ort' });
   const funde: string[][] = [];
   for (const wort of ['goettingen', 'Göttingen', 'GÖ']) {
     await suche.fill(wort);

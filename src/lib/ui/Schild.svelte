@@ -10,7 +10,7 @@
   const mitD = $derived(groesse === 'treffer' || groesse === 'eingabe');
 </script>
 
-<span class={['schild', groesse, { offen }]}>
+<span class={['schild', groesse, offen ? 'offen' : 'hell']}>
   <span class="streifen" style:background={!offen && stufe ? `var(--stufe-${stufe})` : undefined} aria-hidden="true">{mitD ? 'D' : ''}</span>
   {#if children}{@render children()}{:else}<span class="code">{code}</span>{/if}
 </span>
@@ -37,7 +37,7 @@
   .treffer, .eingabe { --streifen: 42px; --rahmen: 4px; --rundung: 18px; display: flex; height: 148px; }
   .treffer .streifen, .eingabe .streifen {
     display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px;
-    color: var(--flaeche); font: 600 22px/1 var(--schrift-schild);
+    color: #fff; font: 600 22px/1 var(--schrift-schild);
   }
   /* Das Feld selbst wird abgeschnitten, deshalb trägt das Schild den Fokusrahmen */
   .eingabe:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }

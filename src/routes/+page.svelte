@@ -60,7 +60,7 @@
 
 <main class={{ 'mit-meldung': zustand.anmeldungNoetig }}>
   <div class="titelzeile">
-    <h1><b>{zahl(gesammelt)}</b> <span>von {zahl(gesamt)} Kürzeln</span></h1>
+    <h1><b>{zahl(gesammelt)}</b> <span>von {zahl(gesamt)} Kennzeichen</span></h1>
     <a class="mehr" href="/mehr" aria-label="Mehr: Konto, Quellen und Einstellungen">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.5" /><circle cx="8" cy="17" r="2.5" /></svg>
     </a>
@@ -68,7 +68,7 @@
   <div class="kartenplatz">
     {#if daten}
       <Karte {daten} kreise={stamm.kreise} farben={zustand.auswertung?.kreisStufen} {neu} onAuswahl={oeffnen}
-        beschreibung="{gesammelt} von {gesamt} Kürzeln gesammelt" />
+        beschreibung="{gesammelt} von {gesamt} Kennzeichen gesammelt" />
     {/if}
   </div>
   <div class="unten">
@@ -100,4 +100,8 @@
   .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .text strong { font-size: 17px; font-weight: 600; }
   .text small { font-size: 14px; color: var(--text-3); }
+  /* Tablet: Die Karte füllt die Höhe */
+  @media (min-width: 700px) and (min-height: 600px) {
+    .kartenplatz { flex: 1 1 0; height: auto; }
+  }
 </style>

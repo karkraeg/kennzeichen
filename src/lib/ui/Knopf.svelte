@@ -36,7 +36,7 @@
   .mittel { height: 58px; font-size: 19px; }
   .gross { height: 64px; font-size: 21px; }
   .dunkel { background: var(--tinte); color: var(--flaeche); }
-  .dunkel:disabled { background: color-mix(in srgb, var(--tinte) 58%, var(--gelb)); cursor: default; }
+  .dunkel:disabled { background: color-mix(in srgb, var(--tinte) 58%, var(--gelbgrund)); cursor: default; }
   .blau { background: var(--blau); color: var(--flaeche); }
   .blau:disabled { background: color-mix(in srgb, var(--blau) 60%, var(--tinte)); cursor: default; }
   .weiss { background: var(--flaeche); }

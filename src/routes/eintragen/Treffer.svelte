@@ -64,17 +64,19 @@
 
 <style>
   main {
-    position: relative; display: flex; flex-direction: column; min-height: 100dvh; background: var(--blau); color: var(--flaeche);
+    position: relative; display: flex; flex-direction: column; min-height: 100dvh; background: var(--blaugrund); color: var(--auf-blau);
     padding: calc(24px + env(safe-area-inset-top)) var(--rand) calc(24px + env(safe-area-inset-bottom));
   }
   .rueck { position: absolute; z-index: 1; right: 4px; top: env(safe-area-inset-top); }
-  .rueck :global(.knopf) { color: var(--flaeche); }
-  main :global(:focus-visible) { outline-color: var(--flaeche); }
+  .rueck :global(.knopf) { color: var(--auf-blau); }
+  main :global(:focus-visible) { outline-color: var(--auf-blau); }
+  /* „Nächstes“ bleibt ein weißer Knopf mit dunkler Schrift */
+  .paar :global(.knopf.weiss) { background: #fff; color: #0e1522; }
   .mitte { align-self: center; margin-top: 24px; }
   h1 { margin: 34px 0 0; font: 700 52px/0.98 var(--schrift-schild); text-wrap: balance; overflow-wrap: anywhere; outline: 0; }
   .wo { margin: 10px 0 0; font-size: 18px; line-height: 1.4; }
   .punkte {
-    align-self: flex-start; margin-top: 18px; padding: 8px 16px; border-radius: 12px; background: var(--gelb); color: var(--tinte);
+    align-self: flex-start; margin-top: 18px; padding: 8px 16px; border-radius: 12px; background: var(--gelb); color: var(--auf-gelb);
     font: 700 30px/1.1 var(--schrift-schild);
   }
   .erfolg { display: grid; margin-top: 12px; }

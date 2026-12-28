@@ -156,7 +156,7 @@
 
     <form onsubmit={absenden} novalidate>
       <label class="feld">
-        <span class="nur-vorlesen">Kürzel, ein bis drei Buchstaben</span>
+        <span class="nur-vorlesen">Kennzeichen, ein bis drei Buchstaben</span>
         <Schild groesse="eingabe">
           <input
             bind:this={feld}
@@ -180,12 +180,12 @@
             <span class="stand">{v.zaehler ? `${v.zaehler}×` : 'neu'}</span>
           </button>
         {:else}
-          {#if eingabe}<p role="status">Dieses Kürzel gibt es nicht.</p>{:else}<p>Tippe die Buchstaben vor der Plakette ein.</p>{/if}
+          {#if eingabe}<p role="status">Dieses Kennzeichen gibt es nicht.</p>{:else}<p>Tippe die Buchstaben vor der Plakette ein.</p>{/if}
         {/each}
       </div>
 
       <Knopf type="submit" groesse="gross" class="gesehen" disabled={!genau} onmousedown={behalteFokus}>
-        {genau ? `${genau.code} gesehen` : 'Kürzel fehlt noch'}
+        {genau ? `${genau.code} gesehen` : 'Kennzeichen fehlt noch'}
       </Knopf>
     </form>
 
@@ -227,7 +227,7 @@
 <style>
   .nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   main {
-    display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelb);
+    display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelbgrund);
     padding: 24px var(--rand) calc(24px + env(safe-area-inset-bottom));
     padding-top: calc(24px + env(safe-area-inset-top));
   }

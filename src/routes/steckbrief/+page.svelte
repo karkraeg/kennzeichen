@@ -183,11 +183,11 @@
 
 <style>
   main { display: flex; flex-direction: column; min-height: 100dvh; }
-  .kopf { position: relative; display: flex; flex-direction: column; min-height: 336px; padding: calc(16px + env(safe-area-inset-top)) 20px 24px; background: var(--gelb); }
+  .kopf { position: relative; display: flex; flex-direction: column; min-height: 336px; padding: calc(16px + env(safe-area-inset-top)) var(--rand) 24px; background: var(--gelbgrund); }
   /* hält die Überschrift unter der Lagekarte, auch wenn sie mehrere Zeilen braucht: 18 px + 202 px Karte */
   .oben { min-height: 208px; }
   .schildplatz { display: flex; margin-top: 12px; }
-  .lage { position: absolute; right: 14px; top: 18px; }
+  .lage { position: absolute; right: calc(var(--rand) - 6px); top: 18px; }
   h1 {
     margin: auto 0 0; font: 500 56px/0.95 var(--schrift-schild); hyphens: auto; overflow-wrap: break-word;
   }
@@ -195,7 +195,7 @@
   h1 strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 7px; }
   .kopf p { margin: 14px 0 0; font-size: 17px; font-weight: 500; }
   .kopf .von + .kreise { margin-top: 4px; }
-  .inhalt { display: flex; flex: 1; flex-direction: column; gap: 24px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); }
+  .inhalt { display: flex; flex: 1; flex-direction: column; gap: 24px; padding: 20px var(--rand) calc(20px + env(safe-area-inset-bottom)); }
   dl { display: grid; grid-template-columns: minmax(max-content, 1.3fr) 1fr 1fr; gap: 12px; align-items: end; margin: 0; }
   dl div { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
   dd { margin: 0; font: 700 40px/1 var(--schrift-schild); white-space: nowrap; }

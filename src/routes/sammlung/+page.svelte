@@ -52,7 +52,7 @@
     {#snippet aktion()}
       <label class="suche">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-        <input type="search" bind:value={suche} placeholder="Suchen" aria-label="Suchen nach Kürzel oder Ort"
+        <input type="search" bind:value={suche} placeholder="Suchen" aria-label="Suchen nach Kennzeichen oder Ort"
           autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
       </label>
     {/snippet}
@@ -96,6 +96,11 @@
   .suche svg { flex: none; }
   input { flex: 1; width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; background: transparent; font-size: 16px; font-weight: 600; outline: 0; }
   input::placeholder { color: var(--text-2); }
+  /* Tablet: mehr Schilder je Zeile statt breiterer */
+  @media (min-width: 700px) {
+    main { --rand: max(24px, (100vw - 960px) / 2); }
+    .block { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
   .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .anzahl { margin: 16px 0 12px; color: var(--text-2); }
   .leer { display: grid; margin-bottom: 16px; }

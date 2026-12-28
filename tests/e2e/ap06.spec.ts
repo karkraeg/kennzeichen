@@ -19,9 +19,9 @@ async function anmelden(page: Page) {
   await expect(page).toHaveURL(/\/$/);
   return name;
 }
-const feld = (page: Page) => page.getByLabel('Kürzel, ein bis drei Buchstaben');
+const feld = (page: Page) => page.getByLabel('Kennzeichen, ein bis drei Buchstaben');
 const titel = (page: Page) => page.getByRole('heading', { level: 1 });
-const gesehen = (page: Page) => page.getByRole('button', { name: /gesehen$|Kürzel fehlt noch/ });
+const gesehen = (page: Page) => page.getByRole('button', { name: /gesehen$|Kennzeichen fehlt noch/ });
 const naechstes = (page: Page) => page.getByRole('button', { name: 'Nächstes' }).click();
 async function eintragen(page: Page, code: string) {
   await feld(page).fill(code);
@@ -108,7 +108,7 @@ test('Umlaute, Einfügen, Autokorrektur und unbekannte Kürzel', async ({ page }
   await expect(gesehen(page)).toHaveText('QLB gesehen');
 
   await feld(page).fill('XQ');
-  await expect(page.getByText('Dieses Kürzel gibt es nicht.')).toBeVisible();
+  await expect(page.getByText('Dieses Kennzeichen gibt es nicht.')).toBeVisible();
   await expect(gesehen(page)).toBeDisabled();
 });
 

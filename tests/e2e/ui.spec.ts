@@ -79,6 +79,16 @@ for (const pfad of SEITEN) {
   });
 }
 
+for (const pfad of SEITEN) {
+  test(`${pfad}: dunkel ohne schwere axe-Verstöße`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+    await starten(page);
+    await oeffnen(page, pfad);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  });
+}
+
 test('Karte baut bei vierfach gedrosselter CPU in unter 100 ms auf', async ({ page }) => {
   await starten(page);
   const cdp = await page.context().newCDPSession(page);

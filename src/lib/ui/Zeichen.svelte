@@ -7,7 +7,7 @@
   const kasten = $derived(zeichen === 'raute' ? 92 : ['wellen', 'berg', 'achteck'].includes(zeichen) ? 52 : 60);
 </script>
 
-<svg width={groesse} height={groesse} viewBox="0 0 {kasten} {kasten}" aria-hidden="true">
+<svg class="hell" width={groesse} height={groesse} viewBox="0 0 {kasten} {kasten}" aria-hidden="true">
   {#if zeichen === 'pfeil'}
     <rect x="3" y="3" width="54" height="54" rx="8" class="blau" />
     <path d="M30 14v32M30 14l-9 10M30 14l9 10" class="strich" stroke-width="5" />

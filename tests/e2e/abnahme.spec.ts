@@ -36,9 +36,9 @@ async function bereit(page: Page) {
   });
 }
 
-const feld = (page: Page) => page.getByLabel('Kürzel, ein bis drei Buchstaben');
+const feld = (page: Page) => page.getByLabel('Kennzeichen, ein bis drei Buchstaben');
 const titel = (page: Page) => page.getByRole('heading', { level: 1 });
-const gesehen = (page: Page) => page.getByRole('button', { name: /gesehen$|Kürzel fehlt noch/ });
+const gesehen = (page: Page) => page.getByRole('button', { name: /gesehen$|Kennzeichen fehlt noch/ });
 const naechstes = (page: Page) => page.getByRole('button', { name: 'Nächstes' });
 async function eintragen(page: Page, ...codes: string[]) {
   if (!new URL(page.url()).pathname.startsWith('/eintragen')) await page.goto('/eintragen');
@@ -74,7 +74,7 @@ test('A1: QLB eintragen ist neu, +7 Punkte, 1 von 717 und Quedlinburg gelb', asy
   await expect(titel(page)).toHaveText('Neu in der Sammlung!');
   await expect(page.getByText('+7 Punkte', { exact: true })).toBeVisible();
   await page.goto('/');
-  await expect(titel(page)).toHaveText(/^1 von 717 Kürzeln$/);
+  await expect(titel(page)).toHaveText(/^1 von 717 Kennzeichen$/);
   const altkreise = await page.evaluate(async () => (await (await fetch('/daten/karte.json')).json()).altkreise);
   const flaeche = page.locator('.karte g.neu path');
   await expect(flaeche).toHaveAttribute('d', altkreise.Quedlinburg);
@@ -298,7 +298,7 @@ test('A8: unbekanntes Kürzel „X“ bleibt gesperrt, mit Hinweis', async ({ pa
   await page.goto('/eintragen');
   await feld(page).fill('X');
   await expect(gesehen(page)).toBeDisabled();
-  await expect(page.getByText('Dieses Kürzel gibt es nicht.')).toBeVisible();
+  await expect(page.getByText('Dieses Kennzeichen gibt es nicht.')).toBeVisible();
   await feld(page).press('Enter');
   await expect(titel(page)).toHaveText('Was siehst du?');
 });
@@ -344,7 +344,7 @@ async function schwereVerstoesse(page: Page) {
 test('A12: nur mit der Tastatur eintragen, Namen und Ansage für die Vorlesefunktion', async ({ page }) => {
   await anmelden(page);
   await page.goto('/');
-  await expect(page.getByRole('img', { name: '0 von 717 Kürzeln gesammelt' })).toBeVisible();
+  await expect(page.getByRole('img', { name: '0 von 717 Kennzeichen gesammelt' })).toBeVisible();
   const plus = page.getByRole('link', { name: 'Kennzeichen eintragen' });
   for (let i = 0; i < 12 && !(await plus.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press('Tab');
   await expect(plus).toBeFocused();

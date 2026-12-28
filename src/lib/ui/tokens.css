@@ -1,5 +1,12 @@
 /* Verbindliche Gestaltungswerte, siehe docs/06-ui.md */
 :root {
+  color-scheme: light dark;
+  /* Große farbige Flächen; im Dunkeln gedämpft, damit nachts im Auto nichts blendet */
+  --gelbgrund: #ffd21f;
+  --blaugrund: #1f4fd8;
+  --auf-blau: #ffffff;
+  /* Schrift auf Gelb bleibt immer dunkel */
+  --auf-gelb: #0e1522;
   --grund: #f1f5fa;
   --flaeche: #ffffff;
   --flaeche-2: #dce5ef;
@@ -20,6 +27,37 @@
   --schrift-schild: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --rand: 20px;
   --leiste: 84px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0b0f17;
+    --flaeche: #171e2b;
+    --flaeche-2: #263042;
+    --tinte: #eef2f8;
+    --text-2: #c3ccda;
+    --text-3: #a4b0c2;
+    --linie: #2c384a;
+    --offen: #6d7e95;
+    --blau: #86a8ff;
+    --stufe-0: #2b374a;
+    --stufe-1: #3c5a9e;
+    --stufe-2: #5f8cf5;
+    --stufe-3: #b7ccff;
+    --warnrot: #ff7f75;
+    --gruen: #4fc7a4;
+    --gelbgrund: #1d1a0f;
+    --blaugrund: #152a63;
+  }
+}
+/* Nummernschilder und Abzeichen sind Gegenstände: Sie bleiben auch im Dunkeln hell. */
+.hell {
+  --flaeche: #eef1f5; --tinte: #0e1522; --text-3: #4e5b6c; --blau: #1f4fd8; --offen: #8696a8;
+  --stufe-1: #9db9f5; --stufe-2: #4673e8; --stufe-3: #12309c; --warnrot: #c3261b; --gruen: #0b6b52;
+}
+@media (prefers-color-scheme: light) { .hell { --flaeche: #ffffff; } }
+/* Tablet: Der Inhalt steht in einer Spalte, die Flächen dahinter bleiben breit. */
+@media (min-width: 700px) {
+  :root { --rand: calc((100vw - 640px) / 2); }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--grund); color: var(--tinte); font-family: var(--schrift); -webkit-text-size-adjust: 100%; }
