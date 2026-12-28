@@ -104,7 +104,7 @@
     const frage = n === 1 ? '1 Eintrag ist noch nicht übertragen und geht verloren.' : `${zahl(n)} Einträge sind noch nicht übertragen und gehen verloren.`;
     if (n > 0 && !confirm(frage)) return;
     await zustand.abmelden();
-    await goto('/anmelden', { replaceState: true });
+    await goto('/anmelden', { replace: true });
   }
 
   onMount(() => {

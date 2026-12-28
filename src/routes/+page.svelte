@@ -86,8 +86,8 @@
 <Leiste aktiv="karte" />
 
 <style>
-  main { display: flex; flex-direction: column; height: 100dvh; padding: 28px var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 20px); } /* 20 px: der Plus-Knopf ragt über die Leiste */
-  .mit-meldung { height: calc(100dvh - 44px); }
+  main { display: flex; flex-direction: column; height: 100dvh; padding: calc(28px + env(safe-area-inset-top)) var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 20px); } /* 20 px: der Plus-Knopf ragt über die Leiste */
+  .mit-meldung { height: calc(100dvh - 44px - env(safe-area-inset-top)); }
   .titelzeile { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
   h1 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-family: var(--schrift-schild); line-height: 0.9; }
   h1 b { font-size: 72px; letter-spacing: -0.01em; }

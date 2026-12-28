@@ -20,7 +20,7 @@
     laeuft = true;
     try {
       const ergebnis = await zustand.anmelden(name.trim(), kennwort);
-      if (ergebnis.ok) await goto('/', { replaceState: true });
+      if (ergebnis.ok) await goto('/', { replace: true });
       else fehler = ergebnis.text;
     } finally {
       laeuft = false;

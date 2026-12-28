@@ -1,6 +1,6 @@
 <script lang="ts">
   import { flushSync, onMount, tick } from 'svelte';
-  import { replaceState } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { zustand, type Treffer } from '#lib/client/zustand.svelte.ts';
   import { eingabeBereinigen, vorschlaege } from '#lib/domain/suche.ts';
@@ -130,7 +130,8 @@
     const nochmal = (page.state as { nochmal?: unknown }).nochmal;
     if (typeof nochmal === 'string') {
       void tick().then(() => {
-        replaceState('', {}); // damit Neuladen nicht noch einmal zählt
+        // damit Neuladen nicht noch einmal zählt
+        void goto('', { state: {}, shallow: true, replace: true });
         return speichern(nochmal);
       });
     } else feld?.focus();

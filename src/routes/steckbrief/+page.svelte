@@ -47,7 +47,7 @@
   const index = $derived(indexieren(zustand.stammdaten!));
   const kuerzel = $derived(index.kuerzel.get((page.url.searchParams.get('k') ?? '').toUpperCase()));
   $effect(() => {
-    if (!kuerzel && page.url.pathname === '/steckbrief') void goto('/', { replaceState: true });
+    if (!kuerzel && page.url.pathname === '/steckbrief') void goto('/', { replace: true });
   });
 
   const kreise = $derived(kuerzel?.kreise.map((ags) => index.kreise.get(ags)!) ?? []);
@@ -175,7 +175,7 @@
 
 <style>
   main { display: flex; flex-direction: column; min-height: 100dvh; }
-  .kopf { position: relative; display: flex; flex-direction: column; min-height: 336px; padding: 16px 20px 24px; background: var(--gelb); }
+  .kopf { position: relative; display: flex; flex-direction: column; min-height: 336px; padding: calc(16px + env(safe-area-inset-top)) 20px 24px; background: var(--gelb); }
   /* hält die Überschrift unter der Lagekarte */
   .oben { min-height: 164px; }
   .schildplatz { display: flex; margin-top: 12px; }

@@ -87,7 +87,7 @@
 <Leiste aktiv="sammlung" />
 
 <style>
-  main { padding: 28px var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
+  main { padding: calc(28px + env(safe-area-inset-top)) var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
   .suche {
     display: flex; align-items: center; gap: 6px; width: min(170px, 38vw); height: 44px; padding: 0 12px;
     border-radius: 22px; background: var(--flaeche-2); color: var(--tinte); cursor: text;

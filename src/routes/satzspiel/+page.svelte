@@ -174,7 +174,7 @@
 </dialog>
 
 <style>
-  main { display: flex; flex-direction: column; padding: 28px var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
+  main { display: flex; flex-direction: column; padding: calc(28px + env(safe-area-inset-top)) var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
   .erklaerung { margin: 8px 0 0; font-size: 17px; line-height: 1.4; color: var(--text-2); }
   .woerter { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
   .woerter label {
@@ -224,7 +224,7 @@
 
   /* Niedrige Bildschirme: auch fünf Buchstaben samt Knopf bleiben über der Leiste */
   @media (max-height: 700px) {
-    main { padding-top: 14px; }
+    main { padding-top: calc(14px + env(safe-area-inset-top)); }
     .erklaerung { font-size: 15px; }
     .woerter { gap: 6px; margin-top: 10px; }
     .woerter label { height: 48px; }

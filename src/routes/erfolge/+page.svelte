@@ -61,7 +61,7 @@
 <Leiste aktiv="erfolge" />
 
 <style>
-  main { padding: 28px var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
+  main { padding: calc(28px + env(safe-area-inset-top)) var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
   ul { margin: 0; padding: 0; list-style: none; }
   h2 { margin: 0; font: 700 25px/1.1 var(--schrift-schild); }
   .letzter, .leer { margin: 18px 0 0; padding: 18px; border-radius: 22px; }
