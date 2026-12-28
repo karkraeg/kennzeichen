@@ -1,0 +1,10 @@
+[
+  { "schild": "OS KA", "woerter": ["Oma", "sucht", "keine", "Ananas"], "gueltig": true },
+  { "schild": "OS KA", "woerter": ["oma", "SUCHT", " keine ", "ananas"], "gueltig": true },
+  { "schild": "OS KA", "woerter": ["Oma", "mag", "keine", "Ananas"], "gueltig": false, "fehltBei": 1 },
+  { "schild": "OS KA", "woerter": ["Oma", "sucht", "keine", ""], "gueltig": false, "fehltBei": 3 },
+  { "schild": "OS KA", "woerter": ["Oma", "sucht dort", "keine", "Ananas"], "gueltig": false, "fehltBei": 1 },
+  { "schild": "ÖHR T", "woerter": ["Opa", "hat", "rote", "Tomaten"], "gueltig": true },
+  { "schild": "ÖHR T", "woerter": ["Österreicher", "hassen", "rohe", "Tomaten"], "gueltig": true },
+  { "schild": "F X", "woerter": ["Frau", "Xaver"], "gueltig": true }
+]

@@ -1,0 +1,11 @@
+.git
+node_modules
+build
+.svelte-kit
+static/daten
+var
+docs
+aufgaben
+tests
+.claude
+deploy/.env

@@ -1,0 +1,28 @@
+/* Verbindliche Gestaltungswerte, siehe docs/06-ui.md */
+:root {
+  --grund: #f1f5fa;
+  --flaeche: #ffffff;
+  --flaeche-2: #dce5ef;
+  --tinte: #0e1522;
+  --text-2: #3b4757;
+  --text-3: #4e5b6c;
+  --linie: #d5dfea;
+  --offen: #8696a8;
+  --gelb: #ffd21f;
+  --blau: #1f4fd8;
+  --stufe-0: #d5dfea;
+  --stufe-1: #9db9f5;
+  --stufe-2: #4673e8;
+  --stufe-3: #12309c;
+  --warnrot: #c3261b;
+  --gruen: #0b6b52;
+  --schrift: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --schrift-schild: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --rand: 20px;
+  --leiste: 84px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font-family: var(--schrift); -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

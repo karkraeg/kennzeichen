@@ -1,0 +1,1712 @@
+[
+ {
+  "name": "leer",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [],
+  "erwartet": {
+   "zaehler": {},
+   "punkte": 0,
+   "gesammelt": 0,
+   "stufen": {},
+   "kreisStufen": {},
+   "neu": [],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 0,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 0,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 0,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 0,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 0,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 0,
+     "ziel": 64
+    }
+   },
+   "freigeschaltet": []
+  }
+ },
+ {
+  "name": "erste Sichtung QLB",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "code": "QLB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "QLB": 1
+   },
+   "punkte": 7,
+   "gesammelt": 1,
+   "stufen": {
+    "QLB": 1
+   },
+   "kreisStufen": {
+    "15085": 1
+   },
+   "neu": [
+    "QLB"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 52
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "zweimal am selben Tag zählt zweimal, bringt aber keinen zweiten Punkt",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "code": "QLB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "code": "QLB",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "QLB": 2
+   },
+   "punkte": 7,
+   "gesammelt": 1,
+   "stufen": {
+    "QLB": 1
+   },
+   "kreisStufen": {
+    "15085": 1
+   },
+   "neu": [
+    "QLB"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 52
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "an zwei Tagen bringt die zweite Sichtung einen Punkt",
+  "jetzt": 1782982800000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "code": "QLB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "code": "QLB",
+    "am": 1782979200000,
+    "tag": "2026-07-02",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "QLB": 2
+   },
+   "punkte": 8,
+   "gesammelt": 1,
+   "stufen": {
+    "QLB": 1
+   },
+   "kreisStufen": {
+    "15085": 1
+   },
+   "neu": [],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 52
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "fünfmal ergibt Silber",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "code": "MO",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "code": "MO",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "code": "MO",
+    "am": 1782892920000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "code": "MO",
+    "am": 1782892980000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "code": "MO",
+    "am": 1782893040000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "MO": 5
+   },
+   "punkte": 5,
+   "gesammelt": 1,
+   "stufen": {
+    "MO": 2
+   },
+   "kreisStufen": {
+    "05170": 2
+   },
+   "neu": [
+    "MO"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 83
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "25-mal ergibt Gold und Stammgast",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000011",
+    "code": "F",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "code": "F",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "code": "F",
+    "am": 1782892920000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000014",
+    "code": "F",
+    "am": 1782892980000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000015",
+    "code": "F",
+    "am": 1782893040000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "code": "F",
+    "am": 1782893100000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "code": "F",
+    "am": 1782893160000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000018",
+    "code": "F",
+    "am": 1782893220000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000019",
+    "code": "F",
+    "am": 1782893280000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "code": "F",
+    "am": 1782893340000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000021",
+    "code": "F",
+    "am": 1782893400000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000022",
+    "code": "F",
+    "am": 1782893460000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "code": "F",
+    "am": 1782893520000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000024",
+    "code": "F",
+    "am": 1782893580000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000025",
+    "code": "F",
+    "am": 1782893640000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000026",
+    "code": "F",
+    "am": 1782893700000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000027",
+    "code": "F",
+    "am": 1782893760000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000028",
+    "code": "F",
+    "am": 1782893820000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000029",
+    "code": "F",
+    "am": 1782893880000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000030",
+    "code": "F",
+    "am": 1782893940000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000031",
+    "code": "F",
+    "am": 1782894000000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000032",
+    "code": "F",
+    "am": 1782894060000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000033",
+    "code": "F",
+    "am": 1782894120000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000034",
+    "code": "F",
+    "am": 1782894180000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000035",
+    "code": "F",
+    "am": 1782894240000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "F": 25
+   },
+   "punkte": 2,
+   "gesammelt": 1,
+   "stufen": {
+    "F": 3
+   },
+   "kreisStufen": {
+    "06412": 3
+   },
+   "neu": [
+    "F"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 43
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    },
+    {
+     "id": "stammgast:F",
+     "am": 1782894240000
+    }
+   ]
+  }
+ },
+ {
+  "name": "gelöschte und unbekannte zählen nicht",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000036",
+    "code": "QLB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 1
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000037",
+    "code": "X",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000038",
+    "code": "LE",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "LE": 1
+   },
+   "punkte": 15,
+   "gesammelt": 1,
+   "stufen": {
+    "LE": 1
+   },
+   "kreisStufen": {
+    "05766": 1
+   },
+   "neu": [
+    "LE"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 83
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    },
+    {
+     "id": "rar",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "M färbt Stadt und Landkreis, BK drei Kreise",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000039",
+    "code": "M",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000040",
+    "code": "BK",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "M": 1,
+    "BK": 1
+   },
+   "punkte": 6,
+   "gesammelt": 2,
+   "stufen": {
+    "M": 1,
+    "BK": 1
+   },
+   "kreisStufen": {
+    "15083": 1,
+    "08119": 1,
+    "08127": 1,
+    "09162": 1,
+    "09184": 1
+   },
+   "neu": [
+    "BK",
+    "M"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 2,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 2,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 2,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 2,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 2,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 2,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 2,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 52
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "Reihenfolge der Eingabe ist egal",
+  "jetzt": 1783069200000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000041",
+    "code": "OS",
+    "am": 1783065600000,
+    "tag": "2026-07-03",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000042",
+    "code": "OS",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000043",
+    "code": "OS",
+    "am": 1782979200000,
+    "tag": "2026-07-02",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "OS": 3
+   },
+   "punkte": 5,
+   "gesammelt": 1,
+   "stufen": {
+    "OS": 1
+   },
+   "kreisStufen": {
+    "03404": 1,
+    "03459": 1
+   },
+   "neu": [],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 59
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "Osnabrück Land summiert OS, BSB, MEL und WTL",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000044",
+    "code": "OS",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000045",
+    "code": "BSB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000046",
+    "code": "BSB",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000047",
+    "code": "MEL",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000048",
+    "code": "WTL",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "OS": 1,
+    "BSB": 2,
+    "MEL": 1,
+    "WTL": 1
+   },
+   "punkte": 24,
+   "gesammelt": 4,
+   "stufen": {
+    "OS": 1,
+    "BSB": 1,
+    "MEL": 1,
+    "WTL": 1
+   },
+   "kreisStufen": {
+    "03404": 1,
+    "03459": 2
+   },
+   "neu": [
+    "BSB",
+    "MEL",
+    "OS",
+    "WTL"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 4,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 4,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 4,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 4,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 4,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 4,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 4,
+     "ziel": 59
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ },
+ {
+  "name": "zehn neue an einem Tag, 16 Länder",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000049",
+    "code": "FL",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000050",
+    "code": "HH",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000051",
+    "code": "WOB",
+    "am": 1782892920000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000052",
+    "code": "HB",
+    "am": 1782892980000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000053",
+    "code": "K",
+    "am": 1782893040000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000054",
+    "code": "F",
+    "am": 1782893100000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000055",
+    "code": "MZ",
+    "am": 1782893160000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000056",
+    "code": "S",
+    "am": 1782893220000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000057",
+    "code": "M",
+    "am": 1782893280000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000058",
+    "code": "SB",
+    "am": 1782893340000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000059",
+    "code": "B",
+    "am": 1782893400000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000060",
+    "code": "P",
+    "am": 1782893460000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000061",
+    "code": "HRO",
+    "am": 1782893520000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000062",
+    "code": "DD",
+    "am": 1782893580000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000063",
+    "code": "MD",
+    "am": 1782893640000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000064",
+    "code": "EF",
+    "am": 1782893700000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "FL": 1,
+    "HH": 1,
+    "WOB": 1,
+    "HB": 1,
+    "K": 1,
+    "F": 1,
+    "MZ": 1,
+    "S": 1,
+    "M": 1,
+    "SB": 1,
+    "B": 1,
+    "P": 1,
+    "HRO": 1,
+    "DD": 1,
+    "MD": 1,
+    "EF": 1
+   },
+   "punkte": 48,
+   "gesammelt": 16,
+   "stufen": {
+    "FL": 1,
+    "HH": 1,
+    "WOB": 1,
+    "HB": 1,
+    "K": 1,
+    "F": 1,
+    "MZ": 1,
+    "S": 1,
+    "M": 1,
+    "SB": 1,
+    "B": 1,
+    "P": 1,
+    "HRO": 1,
+    "DD": 1,
+    "MD": 1,
+    "EF": 1
+   },
+   "kreisStufen": {
+    "10041": 1,
+    "11000": 1,
+    "12054": 1,
+    "13003": 1,
+    "14612": 1,
+    "15003": 1,
+    "16051": 1,
+    "01001": 1,
+    "02000": 1,
+    "03103": 1,
+    "04011": 1,
+    "04012": 1,
+    "05315": 1,
+    "06412": 1,
+    "07315": 1,
+    "07339": 1,
+    "08111": 1,
+    "09162": 1,
+    "09184": 1
+   },
+   "neu": [
+    "B",
+    "DD",
+    "EF",
+    "F",
+    "FL",
+    "HB",
+    "HH",
+    "HRO",
+    "K",
+    "M",
+    "MD",
+    "MZ",
+    "P",
+    "S",
+    "SB",
+    "WOB"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 16,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 16,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 16,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 16,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 16,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 16,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 16,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 5,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 1,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 9
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    },
+    {
+     "id": "zehn-am-tag",
+     "am": 1782893340000
+    },
+    {
+     "id": "alle-laender",
+     "am": 1782893700000
+    }
+   ]
+  }
+ },
+ {
+  "name": "alle Nachbarn von Osnabrück",
+  "jetzt": 1782896400000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000065",
+    "code": "DH",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000066",
+    "code": "CLP",
+    "am": 1782892860000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000067",
+    "code": "EL",
+    "am": 1782892920000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000068",
+    "code": "VEC",
+    "am": 1782892980000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000069",
+    "code": "WAF",
+    "am": 1782893040000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000070",
+    "code": "ST",
+    "am": 1782893100000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000071",
+    "code": "GT",
+    "am": 1782893160000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000072",
+    "code": "HF",
+    "am": 1782893220000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000073",
+    "code": "MI",
+    "am": 1782893280000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "DH": 1,
+    "CLP": 1,
+    "EL": 1,
+    "VEC": 1,
+    "WAF": 1,
+    "ST": 1,
+    "GT": 1,
+    "HF": 1,
+    "MI": 1
+   },
+   "punkte": 37,
+   "gesammelt": 9,
+   "stufen": {
+    "DH": 1,
+    "CLP": 1,
+    "EL": 1,
+    "VEC": 1,
+    "WAF": 1,
+    "ST": 1,
+    "GT": 1,
+    "HF": 1,
+    "MI": 1
+   },
+   "kreisStufen": {
+    "03251": 1,
+    "03453": 1,
+    "03454": 1,
+    "03460": 1,
+    "05566": 1,
+    "05570": 1,
+    "05754": 1,
+    "05758": 1,
+    "05770": 1
+   },
+   "neu": [
+    "CLP",
+    "DH",
+    "EL",
+    "GT",
+    "HF",
+    "MI",
+    "ST",
+    "VEC",
+    "WAF"
+   ],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 9,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 9,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 9,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 9,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 9,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 9,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 2,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 9,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 1,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 4,
+     "ziel": 59
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    },
+    {
+     "id": "nachbarn",
+     "am": 1782893280000
+    }
+   ]
+  }
+ },
+ {
+  "name": "nach 24 Stunden nicht mehr neu",
+  "jetzt": 1783069200000,
+  "heimat": "03404",
+  "sichtungen": [
+   {
+    "id": "00000000-0000-4000-8000-000000000074",
+    "code": "QLB",
+    "am": 1782892800000,
+    "tag": "2026-07-01",
+    "geloescht": 0
+   }
+  ],
+  "erwartet": {
+   "zaehler": {
+    "QLB": 1
+   },
+   "punkte": 7,
+   "gesammelt": 1,
+   "stufen": {
+    "QLB": 1
+   },
+   "kreisStufen": {
+    "15085": 1
+   },
+   "neu": [],
+   "fortschritt": {
+    "erster-fund": {
+     "stand": 1,
+     "ziel": 1
+    },
+    "anzahl-50": {
+     "stand": 1,
+     "ziel": 50
+    },
+    "anzahl-100": {
+     "stand": 1,
+     "ziel": 100
+    },
+    "anzahl-250": {
+     "stand": 1,
+     "ziel": 250
+    },
+    "anzahl-500": {
+     "stand": 1,
+     "ziel": 500
+    },
+    "zehn-am-tag": {
+     "stand": 1,
+     "ziel": 10
+    },
+    "alle-laender": {
+     "stand": 1,
+     "ziel": 16
+    },
+    "nachbarn": {
+     "stand": 0,
+     "ziel": 9
+    },
+    "kueste": {
+     "stand": 0,
+     "ziel": 10
+    },
+    "alpen": {
+     "stand": 0,
+     "ziel": 5
+    },
+    "grenze": {
+     "stand": 0,
+     "ziel": 20
+    },
+    "rar": {
+     "stand": 0,
+     "ziel": 1
+    },
+    "land-komplett": {
+     "stand": 1,
+     "ziel": 52
+    }
+   },
+   "freigeschaltet": [
+    {
+     "id": "erster-fund",
+     "am": 1782892800000
+    }
+   ]
+  }
+ }
+]
