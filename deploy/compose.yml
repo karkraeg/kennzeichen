@@ -29,7 +29,7 @@ services:
       traefik.http.middlewares.kennzeichen-kopf.headers.contentTypeNosniff: "true"
       traefik.http.middlewares.kennzeichen-kopf.headers.frameDeny: "true"
       traefik.http.middlewares.kennzeichen-kopf.headers.referrerPolicy: same-origin
-      traefik.http.middlewares.kennzeichen-kopf.headers.permissionsPolicy: camera=(), microphone=(), geolocation=()
+      traefik.http.middlewares.kennzeichen-kopf.headers.permissionsPolicy: camera=(), microphone=(), geolocation=(self)
 volumes:
   daten:
 networks:

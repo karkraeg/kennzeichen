@@ -1,5 +1,5 @@
 // Gemeinsame Typen, siehe docs/02-datenmodell.md. Änderungen nur durch die Hauptsitzung.
-export type Sichtung = { id: string; code: string; am: number; tag: string; geloescht: 0 | 1 };
+export type Sichtung = { id: string; code: string; am: number; tag: string; ort: string | null; geloescht: 0 | 1 };
 export type Satz = { id: string; code: string; text: string; am: number; geloescht: 0 | 1 };
 
 export type Kuerzel = {
@@ -43,6 +43,9 @@ export type Karte = {
   laender: { id: string; name: string; d: string }[];
   altkreise: Record<string, string>;
 };
+
+/** ags -> Polygone -> Ringe (erster außen, weitere Löcher) -> [lon, lat, …] in 1/10000 Grad */
+export type Ortung = Record<string, number[][][]>;
 
 export type Ortstext = { text: string; url: string; titel: string; lizenz: string; abgerufen: string };
 

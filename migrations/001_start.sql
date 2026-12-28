@@ -24,6 +24,7 @@ CREATE TABLE sichtung (
   code       TEXT NOT NULL CHECK (length(code) BETWEEN 1 AND 3),
   am         INTEGER NOT NULL,                 -- Zeitpunkt der Sichtung, ms UTC
   tag        TEXT NOT NULL CHECK (tag GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'), -- lokaler Kalendertag
+  ort        TEXT CHECK (ort IS NULL OR length(ort) = 5),  -- AGS des Kreises, in dem gesehen wurde; freiwillig
   geloescht  INTEGER NOT NULL DEFAULT 0 CHECK (geloescht IN (0, 1)),
   rev        INTEGER NOT NULL,
   PRIMARY KEY (konto_id, id)

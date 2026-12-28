@@ -136,6 +136,10 @@ const write = (n, d) => fs.writeFileSync(new URL(n, dist_), JSON.stringify(d));
 write('kuerzel.json', kuerzel);
 write('kreise.json', kreise.map((k) => ({ ags: k.id, name: k.name, label: k.label, bez: k.bez, bl: k.bl, land: k.land, flaecheKm2: k.areaKm2, x: k.x, y: k.y, nachbarn: k.neighbours, grenze: k.foreign, kueste: k.coast, einwohner: einwohner.get(k.id) ?? null, kuerzel: hatKuerzel.get(k.id) })));
 write('karte.json', { breite: karteQ.width, hoehe: karteQ.height, kreise: karteQ.kreise, laender: de.laender, altkreise: Object.fromEntries([...benutzt].sort().map((n) => [n, altkreise[n].path])) });
+// Umrisse in Grad für die Ortung auf dem Gerät: ags -> Polygone -> Ringe -> [lon, lat, lon, lat, …] in 1/10000 Grad
+const geo = json('kreisgrenzen/kreise.geojson');
+write('ortung.json', Object.fromEntries(geo.features.map((f) => [f.properties.id, (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates)
+  .map((poly) => poly.map((ring) => ring.flatMap(([lon, lat]) => [Math.round(lon * 1e4), Math.round(lat * 1e4)])))])));
 write('auslaufend.json', parseCsv(read('openpotato/kennzeichen.auslaufend.csv')).filter((r) => !kuerzel.some((k) => k.code === r.Unterscheidungszeichen)).map((r) => ({ code: r.Unterscheidungszeichen, ehemals: r.BisherigerVerwaltungsbezirkOderKreis, abwicklung: r.Abwicklung })));
 write('sonder.json', parseCsv(read('openpotato/sonderkennzeichen.csv')).map((r) => ({ code: r.Unterscheidungszeichen, typ: r.Typ, bedeutung: r.Bedeutung })));
 write('erfolge.json', json('manuell/erfolge.json'));

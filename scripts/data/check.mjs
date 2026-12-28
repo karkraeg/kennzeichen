@@ -22,6 +22,15 @@ for (const k of kreise) {
   assert.ok(karte.kreise[k.ags], `${k.label}: hat Umriss`);
   for (const n of k.nachbarn) assert.ok(A.get(n).nachbarn.includes(k.ags), `${k.label}: Nachbarn symmetrisch`);
 }
+// Ortung: bekannte Orte liegen im richtigen Kreis
+const ortung = J('ortung');
+assert.equal(Object.keys(ortung).length, 401);
+const drin = (r, x, y) => { let d = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) d = !d; return d; };
+const orte = JSON.parse(fs.readFileSync(new URL('../../docs/testvektoren/ortung.json', import.meta.url), 'utf8'));
+for (const o of orte.filter((o) => !o.nurMitToleranz)) {
+  const t = Object.entries(ortung).filter(([, ps]) => ps.some((p) => drin(p[0], o.lon * 1e4, o.lat * 1e4) && !p.slice(1).some((l) => drin(l, o.lon * 1e4, o.lat * 1e4)))).map(([a]) => a);
+  assert.deepEqual(t, o.ags ? [o.ags] : [], o.name);
+}
 const kreiseVon = (c) => [...K.get(c).kreise].sort().join();
 assert.equal(kreiseVon('OS'), '03404,03459');
 assert.equal(kreiseVon('M'), '09162,09184');

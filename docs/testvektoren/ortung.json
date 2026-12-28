@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Osnabrück, Dom",
+  "lat": 52.2778,
+  "lon": 8.0424,
+  "ags": "03404"
+ },
+ {
+  "name": "Bramsche (Osnabrück Land)",
+  "lat": 52.4087,
+  "lon": 7.9727,
+  "ags": "03459"
+ },
+ {
+  "name": "Gütersloh",
+  "lat": 51.9069,
+  "lon": 8.3785,
+  "ags": "05754"
+ },
+ {
+  "name": "Quedlinburg",
+  "lat": 51.7892,
+  "lon": 11.147,
+  "ags": "15085"
+ },
+ {
+  "name": "München, Marienplatz",
+  "lat": 48.1374,
+  "lon": 11.5755,
+  "ags": "09162"
+ },
+ {
+  "name": "Garching (Landkreis München)",
+  "lat": 48.2489,
+  "lon": 11.651,
+  "ags": "09184"
+ },
+ {
+  "name": "Berlin, Alexanderplatz",
+  "lat": 52.5219,
+  "lon": 13.4132,
+  "ags": "11000"
+ },
+ {
+  "name": "Potsdam",
+  "lat": 52.3989,
+  "lon": 13.0657,
+  "ags": "12054"
+ },
+ {
+  "name": "Bremerhaven, vom Umland umschlossen",
+  "lat": 53.5396,
+  "lon": 8.5809,
+  "ags": "04012"
+ },
+ {
+  "name": "Büsingen, Exklave in der Schweiz",
+  "lat": 47.6966,
+  "lon": 8.6906,
+  "ags": "08335",
+  "nurMitToleranz": true
+ },
+ {
+  "name": "Helgoland",
+  "lat": 54.1809,
+  "lon": 7.889,
+  "ags": "01056",
+  "nurMitToleranz": true
+ },
+ {
+  "name": "Enschede, Niederlande",
+  "lat": 52.2215,
+  "lon": 6.8937,
+  "ags": null
+ },
+ {
+  "name": "Nordsee",
+  "lat": 54.5,
+  "lon": 6.5,
+  "ags": null
+ }
+]

@@ -5,7 +5,7 @@ const code = z.string().regex(/^[A-ZÄÖÜ]{1,3}$/);
 const geloescht = z.union([z.literal(0), z.literal(1)]);
 const am = z.number().int().min(Date.UTC(2020, 0, 1));
 
-export const SichtungDaten = z.object({ id: z.uuid(), code, am, tag: z.iso.date(), geloescht });
+export const SichtungDaten = z.object({ id: z.uuid(), code, am, tag: z.iso.date(), ort: z.string().regex(/^\d{5}$/).nullable(), geloescht });
 export const SatzDaten = z.object({ id: z.uuid(), code, text: z.string().trim().min(1).max(200), am, geloescht });
 
 /** Hülle der Anfrage. Einzelne Datensätze prüft der Server getrennt, damit ein kaputter nicht alle blockiert. */
