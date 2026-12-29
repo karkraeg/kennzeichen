@@ -18,6 +18,14 @@ export function vorschlaege(eingabe: string, kuerzel: readonly Kuerzel[], zaehle
     .map((k) => ({ kuerzel: k, zaehler: zaehler[k.code] ?? 0 }));
 }
 
+/** Buchstaben, mit denen nach dieser Eingabe noch ein Kürzel weitergeht. */
+export function naechsteBuchstaben(eingabe: string, kuerzel: readonly Kuerzel[]): Set<string> {
+  const anfang = eingabeBereinigen(eingabe);
+  const weiter = new Set<string>();
+  for (const { code } of kuerzel) if (code.length > anfang.length && code.startsWith(anfang)) weiter.add(code[anfang.length]!);
+  return weiter;
+}
+
 /** Klein, Umlaute ausgeschrieben, Satzzeichen als Leerzeichen. */
 function falten(text: string): string {
   return text

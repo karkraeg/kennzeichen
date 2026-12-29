@@ -49,9 +49,10 @@ for (const pfad of SEITEN) {
 
     const zuKlein = await page.locator('a, button, input').evaluateAll((elemente) =>
       elemente
-        .map((e) => ({ name: e.getAttribute('aria-label') ?? e.textContent?.trim(), r: e.getBoundingClientRect() }))
+        .map((e) => ({ name: e.getAttribute('aria-label') ?? e.textContent?.trim(), r: e.getBoundingClientRect(), breite: e.closest('.tastatur') ? 28 : 43.9 }))
         // Höhe und Breite 0: gerade nicht angezeigt
-        .filter(({ r }) => r.width > 0 && (r.width < 43.9 || r.height < 43.9))
+        // Buchstabentasten dürfen schmaler sein, siehe docs/06-ui.md
+        .filter(({ r, breite }) => r.width > 0 && (r.width < breite || r.height < 43.9))
         .map(({ name, r }) => `${name}: ${r.width} × ${r.height}`)
     );
     expect.soft(zuKlein).toEqual([]);

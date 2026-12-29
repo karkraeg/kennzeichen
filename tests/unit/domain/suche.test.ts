@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { eingabeBereinigen, sammlungSuchen, vorschlaege } from '../../../src/lib/domain/suche.ts';
+import { eingabeBereinigen, naechsteBuchstaben, sammlungSuchen, vorschlaege } from '../../../src/lib/domain/suche.ts';
 import { kuerzel } from './daten.ts';
 
 test('Eingabe wird bereinigt', () => {
@@ -38,4 +38,11 @@ test('Suche nach Ort und Kürzel', () => {
   expect(codes('baden baden')).toContain('BAD');
   expect(codes('zzzz')).toStrictEqual([]);
   expect(codes('  ')).toHaveLength(kuerzel.length);
+});
+
+test('nächste Buchstaben: nur die, mit denen ein Kürzel weitergeht', () => {
+  expect(naechsteBuchstaben('', kuerzel).has('Q')).toBe(true);
+  expect(naechsteBuchstaben('', kuerzel).has('Ä')).toBe(false);
+  expect([...naechsteBuchstaben('OS', kuerzel)]).toEqual(['L']);
+  expect(naechsteBuchstaben('OSL', kuerzel).size).toBe(0);
 });

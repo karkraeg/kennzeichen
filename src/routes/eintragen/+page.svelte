@@ -4,19 +4,20 @@
   import { page } from '$app/state';
   import { spiele, type Spiel } from '#lib/client/spiele.svelte.ts';
   import { zustand, type Treffer } from '#lib/client/zustand.svelte.ts';
-  import { eingabeBereinigen, vorschlaege } from '#lib/domain/suche.ts';
+  import { eingabeBereinigen, naechsteBuchstaben, vorschlaege } from '#lib/domain/suche.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
   import Meldung from '#lib/ui/Meldung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
+  import Tastatur from '#lib/ui/Tastatur.svelte';
   import { kreisname } from './kreisname.ts';
   import Spielrunde from './Spielrunde.svelte';
   import TrefferAnsicht from './Treffer.svelte';
 
   /** Gegen Doppeltippen, siehe docs/06-ui.md */
   const SPERRE_MS = 600;
-  /** Darunter ist die Tastatur offen */
-  const KNAPP_PX = 520;
+  /** Darunter rückt alles zusammen, damit die Tastatur darunter passt */
+  const KNAPP_PX = 700;
 
   let feld = $state<HTMLInputElement>();
   let eingabe = $state('');
@@ -33,6 +34,7 @@
   const stammdaten = $derived(zustand.stammdaten!);
   const zaehler = $derived(zustand.auswertung?.zaehler ?? {});
   const liste = $derived(vorschlaege(eingabe, stammdaten.kuerzel, zaehler));
+  const moeglich = $derived(naechsteBuchstaben(eingabe, stammdaten.kuerzel));
   const genau = $derived(liste.find((v) => v.kuerzel.code === eingabe)?.kuerzel);
 
   // die vier mit dem höchsten Zähler, bei Gleichstand das zuletzt gesehene zuerst
@@ -68,9 +70,10 @@
     if (f.value.toUpperCase() !== eingabe) f.value = eingabe;
   }
 
-  function waehlen(code: string) {
-    eingabe = code;
-    if (feld) feld.value = code;
+  function setzen(text: string) {
+    eingabe = eingabeBereinigen(text);
+    fehler = false;
+    if (feld) feld.value = eingabe;
     feld?.focus();
   }
 
@@ -105,7 +108,6 @@
     treffer = null;
     ansage = '';
     sperren();
-    // Fokus noch während des Tippens, sonst bleibt die Tastatur auf iOS zu
     flushSync();
     feld?.focus();
   }
@@ -117,7 +119,7 @@
     ansage = 'Eintrag zurückgenommen.';
   }
 
-  /** Tastatur offen lassen, wenn neben das Feld getippt wird */
+  /** Fokus im Feld lassen, wenn neben das Feld getippt wird */
   const behalteFokus = (e: MouseEvent) => e.preventDefault();
 
   onMount(() => {
@@ -170,25 +172,38 @@
             bind:this={feld}
             oninput={tippen}
             type="text"
+            inputmode="none"
             placeholder="ABC"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="characters"
             spellcheck="false"
-            enterkeyhint="done"
           />
         </Schild>
       </label>
 
       <div class="vorschlaege">
         {#each liste as v (v.kuerzel.code)}
-          <button type="button" class="vorschlag" onmousedown={behalteFokus} onclick={() => waehlen(v.kuerzel.code)}>
+          <button type="button" class="vorschlag" onmousedown={behalteFokus} onclick={() => setzen(v.kuerzel.code)}>
             <span class="code">{v.kuerzel.code}</span>
             <span class="wo">{#if spiele.verdeckt}<strong>?</strong>{:else}<strong>{v.kuerzel.name}</strong><span>{v.kuerzel.land}</span>{/if}</span>
             <span class="stand">{v.zaehler ? `${v.zaehler}×` : 'neu'}</span>
           </button>
         {:else}
-          {#if eingabe}<p role="status">Dieses Kennzeichen gibt es nicht.</p>{:else}<p>Tippe die Buchstaben vor der Plakette ein.</p>{/if}
+          {#if eingabe}
+            <p role="status">Dieses Kennzeichen gibt es nicht.</p>
+          {:else if haeufig.length}
+            <div class="haeufig">
+              <h2>Oft gesehen: ein Tipp zählt weiter</h2>
+              <div class="vier">
+                {#each haeufig as k (k.code)}
+                  <Knopf art="kachel" onmousedown={behalteFokus} onclick={() => nochmalZaehlen(k.code)}>
+                    <span class="kc">{k.code}</span><span class="kn">{k.n}×</span><span class="nur-vorlesen">{k.name} noch einmal zählen</span>
+                  </Knopf>
+                {/each}
+              </div>
+            </div>
+          {/if}
         {/each}
       </div>
 
@@ -217,17 +232,7 @@
     {/if}
 
     <div class="unten">
-      {#if haeufig.length}
-        <h2>Oft gesehen: ein Tipp zählt weiter</h2>
-        <div class="vier">
-          {#each haeufig as k (k.code)}
-            <Knopf art="kachel" onclick={() => nochmalZaehlen(k.code)}>
-              <span class="kc">{k.code}</span><span class="kn">{k.n}×</span><span class="nur-vorlesen">{k.name} noch einmal zählen</span>
-            </Knopf>
-          {/each}
-        </div>
-      {/if}
-      <p>Nur für Mitfahrende. Wer fährt, trägt nach der Fahrt ein.</p>
+      <Tastatur {moeglich} loeschbar={!!eingabe} onTaste={(b) => setzen(eingabe + b)} onLoeschen={() => setzen(eingabe.slice(0, -1))} />
     </div>
   </main>
 {/if}
@@ -236,11 +241,11 @@
   .nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   main {
     display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelbgrund);
-    padding: 24px var(--rand) calc(24px + env(safe-area-inset-bottom));
-    padding-top: calc(24px + env(safe-area-inset-top));
+    padding: 0 var(--rand);
+    padding-top: calc(12px + env(safe-area-inset-top));
   }
   form { display: flex; flex-direction: column; }
-  .feld { display: grid; margin-top: 20px; }
+  .feld { display: grid; margin-top: 8px; }
   input {
     flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent; text-align: center;
     font: 600 114px/1 var(--schrift-schild); letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinte);
@@ -259,22 +264,28 @@
   .stand { font-size: 15px; font-weight: 600; }
   .vorschlaege p { margin: 14px 4px; font-size: 17px; line-height: 1.4; }
   form :global(.knopf.gesehen) { margin-top: 12px; }
+  /* Unsichtbar, solange nichts passt. Der Platz bleibt, damit nichts springt. */
+  form :global(.knopf.gesehen:disabled) { opacity: 0; }
   .fehler { margin-top: 10px; }
   .fehler :global(.meldung) { background: var(--flaeche); }
   .ort { display: flex; margin-top: 10px; }
   .ort :global(.knopf:disabled) { cursor: default; }
-  .unten { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 16px; }
+  /* Bleibt unten stehen, auch wenn die Seite höher ist als der Schirm */
+  .unten {
+    position: sticky; bottom: 0; margin: auto calc(-1 * var(--rand)) 0; padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+    background: var(--gelbgrund);
+  }
+  .haeufig { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   h2 { margin: 0; font-size: 16px; font-weight: 600; }
-  .unten p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
   .vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .kc { font: 600 30px/1 var(--schrift-schild); }
   .kn { font-size: 14px; font-weight: 500; }
-  .gesperrt :global(.knopf.kachel) { pointer-events: none; }
+  .gesperrt :global(.knopf.kachel), .gesperrt .unten { pointer-events: none; }
 
-  /* Tastatur offen: Feld, drei Vorschläge, Knopf und Ort in rund 330 px */
+  /* Niedriger Schirm: Feld, drei Vorschläge, Knopf und Ort in rund 330 px, darunter die Tastatur */
   .knapp { position: relative; padding-top: calc(8px + env(safe-area-inset-top)); }
   .knapp .kopf { position: absolute; z-index: 1; right: 12px; top: calc(22px + env(safe-area-inset-top)); }
-  .knapp .kopf :global(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .kopf :global(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .knapp .feld { margin: 0 46px 0 0; }
   .knapp :global(.schild.eingabe) { height: 72px; }
   .knapp :global(.schild.eingabe .streifen) { width: 30px; padding-bottom: 6px; font-size: 16px; }
