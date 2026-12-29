@@ -80,3 +80,16 @@ test('Überspringen führt zum Treffer', async ({ page }) => {
   await page.getByRole('button', { name: 'Überspringen' }).click({ timeout: 30_000 });
   await expect(page.getByRole('heading', { name: 'Neu in der Sammlung!' })).toBeVisible();
 });
+
+test('Sammlung lässt sich nach Punkten sortieren', async ({ page }) => {
+  await oeffnen(page);
+  await page.goto('/sammlung');
+  const kacheln = page.locator('.raster a');
+  const knopf = page.getByRole('button', { name: 'Nach Punkten' });
+  await knopf.click({ timeout: 30_000 });
+  await expect(knopf).toHaveAttribute('aria-pressed', 'true');
+  const punkte = (await kacheln.locator('small').allTextContents()).map((t) => parseInt(t, 10));
+  expect(punkte).toStrictEqual([...punkte].sort((a, b) => b - a));
+  await knopf.click();
+  await expect(kacheln.first()).not.toContainText(`${punkte[0]} Punkte`);
+});

@@ -1,7 +1,7 @@
 <script module lang="ts">
   const FILTER = ['Alle', 'Gesammelt', 'Fehlt noch'] as const;
   // Bleibt erhalten, wenn man aus dem Steckbrief zurückkommt.
-  let gemerkt: { filter: (typeof FILTER)[number]; suche: string } = { filter: 'Alle', suche: '' };
+  let gemerkt: { filter: (typeof FILTER)[number]; suche: string; nachPunkten: boolean } = { filter: 'Alle', suche: '', nachPunkten: false };
 </script>
 
 <script lang="ts">
@@ -18,8 +18,9 @@
 
   let filter = $state(gemerkt.filter);
   let suche = $state(gemerkt.suche);
+  let nachPunkten = $state(gemerkt.nachPunkten);
   $effect(() => {
-    gemerkt = { filter, suche };
+    gemerkt = { filter, suche, nachPunkten };
   });
 
   const stamm = $derived(zustand.stammdaten!);
@@ -31,7 +32,9 @@
   });
   const offen = $derived(stamm.kuerzel.filter((k) => !zaehler[k.code]).sort((a, b) => a.code.localeCompare(b.code, 'de')));
   const liste = $derived(filter === 'Gesammelt' ? gesammelt : filter === 'Fehlt noch' ? offen : [...gesammelt, ...offen]);
-  const treffer = $derived(sammlungSuchen(suche, liste));
+  // Die seltensten zuerst; das Sortieren ist stabil, deshalb vorher nach Kennzeichen.
+  const sortiert = $derived(nachPunkten ? [...liste].sort((a, b) => b.punkte - a.punkte || a.code.localeCompare(b.code, 'de')) : liste);
+  const treffer = $derived(sammlungSuchen(suche, sortiert));
   // Je 8 Reihen ein Block, den der Browser außerhalb des Bildes weder setzt noch zeichnet.
   // Gemessen: flüssiger als `content-visibility` je Schild oder je Reihe.
   const BLOCK = 24;
@@ -39,6 +42,7 @@
 
   const zeile = $derived.by(() => {
     if (suche.trim()) return treffer.length ? `${zahl(treffer.length)} gefunden` : 'Nichts gefunden';
+    if (nachPunkten) return 'Die seltensten zuerst';
     if (filter === 'Gesammelt') return 'So oft hast du sie gesehen';
     if (filter === 'Fehlt noch') return 'So viele Punkte bringt der erste Fund';
     return `${zahl(gesammelt.length)} gesammelt, ${zahl(offen.length)} noch offen`;
@@ -61,6 +65,7 @@
     {#each FILTER as f (f)}
       <Knopf art="filter" aktiv={filter === f} onclick={() => (filter = f)}>{f}</Knopf>
     {/each}
+    <Knopf art="filter" class="sortieren" aktiv={nachPunkten} onclick={() => (nachPunkten = !nachPunkten)}>⇅ Nach Punkten</Knopf>
   </div>
   <p class="anzahl" aria-live="polite">{zeile}</p>
   {#if filter === 'Gesammelt' && !gesammelt.length}
@@ -76,7 +81,7 @@
             <Schild code={k.code} groesse="raster" {stufe} offen={!n} />
             <span class="stand">
               <strong>{n ? `${zahl(n)}×` : 'offen'}</strong>
-              <small>{n ? STUFEN_NAMEN[stufe ?? 0] : k.punkte === 1 ? '1 Punkt' : `${k.punkte} Punkte`}</small>
+              <small>{n && !nachPunkten ? STUFEN_NAMEN[stufe ?? 0] : k.punkte === 1 ? '1 Punkt' : `${k.punkte} Punkte`}</small>
             </span>
           </a>
         {/each}

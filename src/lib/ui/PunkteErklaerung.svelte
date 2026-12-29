@@ -1,10 +1,10 @@
 <script lang="ts">
   // Regeln wie in docs/04-spielregeln.md: runden(1 + 4 · log10(1.000.000 / Fahrzeuge))
-  const STUFEN = [['1 Million oder mehr', '1 Punkt'], ['100.000', '5 Punkte'], ['10.000', '9 Punkte'], ['1.000', '13 Punkte']];
+  const STUFEN = [['1 Million oder mehr', '1 Punkt'], ['500.000', '2 Punkte'], ['100.000', '5 Punkte'], ['10.000', '9 Punkte'], ['1.000', '13 Punkte']];
 </script>
 
 <div class="erklaerung">
-  <p>Je seltener ein Kennzeichen auf der Straße ist, desto mehr Punkte bringt es: 1 bis 20.</p>
+  <p>Je seltener ein Kennzeichen auf der Straße ist, desto mehr Punkte bringt es: 1 bis 16. Zehnmal weniger Fahrzeuge geben 4 Punkte mehr, dazwischen wird gerundet.</p>
   <table>
     <thead><tr><th scope="col">Fahrzeuge</th><th scope="col">Wert</th></tr></thead>
     <tbody>{#each STUFEN as [fahrzeuge, wert] (wert)}<tr><td>{fahrzeuge}</td><td>{wert}</td></tr>{/each}</tbody>
