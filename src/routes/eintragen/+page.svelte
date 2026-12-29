@@ -2,6 +2,7 @@
   import { flushSync, onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import { spiele, type Spiel } from '#lib/client/spiele.svelte.ts';
   import { zustand, type Treffer } from '#lib/client/zustand.svelte.ts';
   import { eingabeBereinigen, vorschlaege } from '#lib/domain/suche.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
@@ -9,6 +10,7 @@
   import Meldung from '#lib/ui/Meldung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
   import { kreisname } from './kreisname.ts';
+  import Spielrunde from './Spielrunde.svelte';
   import TrefferAnsicht from './Treffer.svelte';
 
   /** Gegen Doppeltippen, siehe docs/06-ui.md */
@@ -20,6 +22,8 @@
   let eingabe = $state('');
   let treffer = $state.raw<Treffer | null>(null);
   let gesperrt = $state(false);
+  /** Spiele, die vor der Treffer-Ansicht noch laufen */
+  let runde = $state.raw<readonly Spiel[]>([]);
   let knapp = $state(false);
   let ansage = $state('');
   let fehler = $state(false);
@@ -70,7 +74,7 @@
     feld?.focus();
   }
 
-  async function speichern(code: string) {
+  async function speichern(code: string, mitSpielen = true) {
     if (laeuft) return;
     laeuft = true;
     fehler = false;
@@ -78,6 +82,7 @@
       const t = await zustand.eintragen(code);
       sperren();
       eingabe = '';
+      runde = mitSpielen ? spiele.an : [];
       treffer = t;
     } catch {
       fehler = true;
@@ -132,7 +137,8 @@
       void tick().then(() => {
         // damit Neuladen nicht noch einmal zählt
         void goto('', { state: {}, shallow: true, replace: true });
-        return speichern(nochmal);
+        // Aus dem Steckbrief ist der Ort schon bekannt, da gibt es nichts zu raten.
+        return speichern(nochmal, false);
       });
     } else feld?.focus();
 
@@ -148,7 +154,9 @@
 
 <p class="nur-vorlesen" aria-live="polite">{ansage}</p>
 
-{#if treffer}
+{#if treffer && runde.length}
+  <Spielrunde code={treffer.sichtung.code} {stammdaten} spiele={runde} onFertig={() => (runde = [])} />
+{:else if treffer}
   <TrefferAnsicht {treffer} {stammdaten} {gesperrt} onNaechstes={naechstes} onRueckgaengig={() => void ruecknehmen()} onAnsage={(t) => (ansage = t)} />
 {:else}
   <main class={{ knapp, gesperrt }}>
@@ -176,7 +184,7 @@
         {#each liste as v (v.kuerzel.code)}
           <button type="button" class="vorschlag" onmousedown={behalteFokus} onclick={() => waehlen(v.kuerzel.code)}>
             <span class="code">{v.kuerzel.code}</span>
-            <span class="wo"><strong>{v.kuerzel.name}</strong><span>{v.kuerzel.land}</span></span>
+            <span class="wo">{#if spiele.verdeckt}<strong>?</strong>{:else}<strong>{v.kuerzel.name}</strong><span>{v.kuerzel.land}</span>{/if}</span>
             <span class="stand">{v.zaehler ? `${v.zaehler}×` : 'neu'}</span>
           </button>
         {:else}

@@ -36,3 +36,10 @@ test('einzelnen Erfolg für die Treffer-Ansicht auflösen', () => {
   expect(erfolgFinden('rar', a, stammdaten)).toMatchObject({ name: 'Seltener Vogel', am: START + 60_000 });
   expect(erfolgFinden('gibt-es-nicht', a, stammdaten)).toBeNull();
 });
+
+test('jeder Erfolg ist sichtbar, erreicht oder offen', () => {
+  const a = anzeige([sichtung(1, 'F'), sichtung(2, 'F')]);
+  const sichtbar = [a.zuletzt!, ...a.erreicht, ...a.fastGeschafft, ...a.offen].map((e) => e.erfolg.id);
+  expect(sichtbar.sort()).toStrictEqual(stammdaten.erfolge.map((e) => e.id).sort());
+  expect(a.offen.at(-1)).toMatchObject({ name: 'Stammgast', stand: 2, ziel: 25 });
+});

@@ -8,6 +8,7 @@
   import Kopf from '#lib/ui/Kopf.svelte';
   import PunkteErklaerung from '#lib/ui/PunkteErklaerung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
+  import SpieleEinstellungen from '#lib/ui/SpieleEinstellungen.svelte';
   import { kreisname } from '../eintragen/kreisname.ts';
 
   /** So lange lässt sich „Löschen“ zurücknehmen */
@@ -163,6 +164,9 @@
   {#if mitOrten}
     <div class="links"><Knopf art="text" onclick={() => void fundorteLoeschen()}>Alle Fundorte löschen</Knopf></div>
   {/if}
+
+  <h2 id="spiele">Spiele beim Eintragen</h2>
+  <div class="karte"><SpieleEinstellungen /></div>
 
   {#if eintraege.length}
     <h2>Letzte Einträge</h2>

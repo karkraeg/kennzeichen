@@ -3,37 +3,23 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { zustand } from '#lib/client/zustand.svelte.ts';
-  import { satzPruefen, schildAusSatz, schildLesen, zufallsschild } from '#lib/domain/satz.ts';
+  import { schildAusSatz, schildLesen, zufallsschild } from '#lib/domain/satz.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
   import Leiste from '#lib/ui/Leiste.svelte';
+  import SatzBauen from '#lib/ui/SatzBauen.svelte';
   import Umschalter from '#lib/ui/Umschalter.svelte';
 
   let schild = $state('');
-  let woerter = $state<string[]>([]);
+  /** zählt jedes neue Schild, damit die Felder auch bei gleichen Buchstaben leer beginnen */
+  let runde = $state(0);
   let eingabe = $state('');
   let fehler = $state('');
-  let speicherfehler = $state(false);
-  let speichert = false;
   let blatt: HTMLDialogElement;
-  let liste = $state<HTMLElement>();
-
-  const buchstaben = $derived([...schild.replace(' ', '')]);
-  const pruefung = $derived(satzPruefen(schild, woerter));
-  const passt = $derived(buchstaben.length > 0 && pruefung.gueltig);
-  // Je Feld einzeln geprüft, damit schon fertige Wörter gelb werden.
-  const richtig = $derived(buchstaben.map((b, i) => satzPruefen(b, [woerter[i] ?? '']).gueltig));
-  const meldung = $derived.by(() => {
-    if (speicherfehler) return 'Speichern ging nicht.';
-    if (pruefung.gueltig) return 'Passt! Alle Anfangsbuchstaben stimmen.';
-    const i = pruefung.fehltBei;
-    return /\S\s+\S/.test(woerter[i] ?? '') ? 'Nur ein Wort je Buchstabe.' : `Hier fehlt noch ein Wort mit ${buchstaben[i]}.`;
-  });
 
   function setzen(neu: string) {
     schild = neu;
-    woerter = [...neu.replace(' ', '')].map(() => '');
-    speicherfehler = false;
+    runde++;
   }
 
   /** `code`: nur dieses Kürzel (Aufruf vom Steckbrief). */
@@ -70,26 +56,6 @@
     }
   }
 
-  async function behalten() {
-    if (!passt || speichert) return;
-    speichert = true;
-    try {
-      await zustand.satzBehalten(schild.split(' ')[0]!, woerter.map((w) => w.trim()).join(' '));
-      zufaellig();
-    } catch {
-      speicherfehler = true;
-    } finally {
-      speichert = false;
-    }
-  }
-
-  function weiter(e: KeyboardEvent, i: number) {
-    if (e.key !== 'Enter' || e.isComposing) return;
-    e.preventDefault();
-    if (i + 1 < buchstaben.length) liste?.querySelectorAll('input')[i + 1]?.focus();
-    else void behalten();
-  }
-
   function loeschen(id: string, text: string) {
     if (confirm(`„${text}“ löschen?`)) void zustand.satzLoeschen(id);
   }
@@ -104,27 +70,9 @@
   <Umschalter aktiv="satz" />
   <p class="erklaerung">Ein Wort für jeden Buchstaben auf dem Schild.</p>
 
-  <div class="woerter" bind:this={liste}>
-    {#key schild}
-      {#each buchstaben as buchstabe, i (i)}
-        <label class={{ richtig: richtig[i] }}>
-          <span aria-hidden="true">{buchstabe}</span>
-          <input
-            bind:value={woerter[i]}
-            oninput={() => (speicherfehler = false)}
-            onkeydown={(e) => weiter(e, i)}
-            aria-label="Wort mit {buchstabe}"
-            maxlength="38"
-            autocomplete="off"
-            autocapitalize="off"
-            enterkeyhint={i + 1 < buchstaben.length ? 'next' : 'done'}
-          />
-        </label>
-      {/each}
-    {/key}
-  </div>
-  <p class="meldung" aria-live="polite">{meldung}</p>
-  <Knopf art="blau" groesse="mittel" class="behalten" disabled={!passt} onclick={behalten}>Satz behalten</Knopf>
+  {#key runde}
+    <SatzBauen {schild} onBehalten={() => zufaellig()} />
+  {/key}
 
   {#if zustand.saetze.length}
     <h2>Schon gebaut</h2>
@@ -178,23 +126,6 @@
 <style>
   main { display: flex; flex-direction: column; padding: calc(28px + env(safe-area-inset-top)) var(--rand) calc(var(--leiste) + env(safe-area-inset-bottom) + 24px); }
   .erklaerung { margin: 8px 0 0; font-size: 17px; line-height: 1.4; color: var(--text-2); }
-  .woerter { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-  .woerter label {
-    display: flex; flex: none; height: 58px; overflow: hidden; border: 2.5px solid var(--offen); border-radius: 14px;
-    background: var(--flaeche);
-  }
-  .woerter label:focus-within { outline: 3px solid var(--blau); outline-offset: 2px; }
-  .woerter span {
-    display: grid; place-items: center; flex: none; width: 60px; font: 700 38px/1 var(--schrift-schild);
-    background: color-mix(in srgb, var(--flaeche-2) 70%, var(--flaeche));
-  }
-  .woerter .richtig { border-color: var(--tinte); }
-  .woerter .richtig span { background: var(--gelb); color: var(--auf-gelb); }
-  .woerter input { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; padding: 0 14px; background: transparent; font-size: 22px; font-weight: 500; }
-  .meldung { min-height: 22px; margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--text-2); }
-  main :global(.knopf.behalten) { flex: none; margin-top: 8px; }
-  main :global(.knopf.behalten:disabled) { background: color-mix(in srgb, var(--text-3) 80%, var(--offen)); }
-
   h2 { margin: 0; font: 700 25px/1.1 var(--schrift-schild); }
   main > h2 { margin: 22px 0 2px; }
   ul { margin: 0; padding: 0; list-style: none; }
@@ -228,10 +159,5 @@
   @media (max-height: 700px) {
     main { padding-top: calc(14px + env(safe-area-inset-top)); }
     .erklaerung { font-size: 15px; }
-    .woerter { gap: 6px; margin-top: 10px; }
-    .woerter label { height: 48px; }
-    .woerter span { font-size: 32px; }
-    .meldung { margin-top: 8px; }
-    main :global(.knopf.behalten) { height: 52px; margin-top: 6px; }
   }
 </style>

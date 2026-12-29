@@ -3,6 +3,7 @@
   import type { Treffer } from '#lib/client/zustand.svelte.ts';
   import { zahl } from '#lib/domain/format.ts';
   import type { Stammdaten } from '#lib/domain/typen.ts';
+  import Feier from '#lib/ui/Feier.svelte';
   import Knopf from '#lib/ui/Knopf.svelte';
   import Meldung from '#lib/ui/Meldung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
@@ -33,6 +34,8 @@
     treffer.punkte <= 0 ? 'Heute schon gezählt' : treffer.punkte === 1 ? '+1 Punkt' : `+${zahl(treffer.punkte)} Punkte`
   );
 
+  const feiern = $derived(treffer.neueErfolge.length > 0 || (treffer.punkte > 0 && (stand === 5 || stand === 25)));
+
   let ueberschrift: HTMLHeadingElement;
   onMount(() => {
     window.scrollTo(0, 0);
@@ -42,6 +45,7 @@
 </script>
 
 <main class={{ gesperrt }}>
+  {#if feiern}<Feier />{/if}
   <div class="rueck"><Knopf art="text" onclick={onRueckgaengig}>Rückgängig</Knopf></div>
   <div class="mitte"><Schild {code} groesse="treffer" /></div>
   <h1 bind:this={ueberschrift} tabindex="-1">{titel}</h1>
@@ -50,7 +54,7 @@
   {#each treffer.neueErfolge as e (e.id)}
     <div class="erfolg">
       <Meldung art="erfolg" href="/erfolge">
-        {#snippet zeichen()}<Zeichen zeichen={e.erfolg.zeichen} aufschrift={e.erfolg.aufschrift} groesse={40} />{/snippet}
+        {#snippet zeichen()}<Zeichen zeichen={e.erfolg.zeichen} aufschrift={e.erfolg.aufschrift} groesse={64} />{/snippet}
         {e.name}
       </Meldung>
     </div>
@@ -79,7 +83,8 @@
     align-self: flex-start; margin-top: 18px; padding: 8px 16px; border-radius: 12px; background: var(--gelb); color: var(--auf-gelb);
     font: 700 30px/1.1 var(--schrift-schild);
   }
-  .erfolg { display: grid; margin-top: 12px; }
+  .erfolg { display: grid; margin-top: 12px; animation: stempel 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
+  @keyframes stempel { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } }
   .stufe { margin-top: 28px; }
   .erfolg + .stufe { margin-top: 12px; }
   .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 24px; }

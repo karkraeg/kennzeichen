@@ -13,6 +13,8 @@
   // „Alle Nachbarn“ zeigt das Kürzel der Heimat.
   const aufschrift = (e: ErfolgEintrag) => (e.erfolg.regel.art === 'nachbarn' ? heimatCode : e.erfolg.aufschrift);
   const zuletzt = $derived(anzeige.zuletzt);
+  // Der Stammgast zählt einmal, egal für wie viele Kennzeichen.
+  const geschafft = $derived(new Set([...anzeige.erreicht, ...(zuletzt ? [zuletzt] : [])].map((e) => e.erfolg.id)).size);
   const beschreibung = (e: ErfolgEintrag) => `${e.text}.${e.erfolg.regel.art === 'jeKuerzel' ? ' Mehr als Gold geht nicht.' : ''}`;
 </script>
 
@@ -20,6 +22,7 @@
 
 <main>
   <Kopf titel="Erfolge" />
+  <p class="summe">{geschafft} von {zustand.stammdaten!.erfolge.length} erreicht</p>
 
   {#if zuletzt}
     <section class="letzter" aria-label="Zuletzt erreicht">
@@ -42,6 +45,22 @@
           <div>
             <span class="zeile"><strong>{e.name}</strong><span>{e.stand} von {e.ziel}</span></span>
             <Stufenbalken art="linie" stand={e.stand!} ziel={e.ziel!} />
+            <small>{e.text}</small>
+          </div>
+        </li>
+      {/each}
+    </ul>
+  {/if}
+
+  {#if anzeige.offen.length}
+    <h2 class="fast-titel">Noch offen</h2>
+    <ul class="fast">
+      {#each anzeige.offen as e (e.id)}
+        <li>
+          <Zeichen zeichen={e.erfolg.zeichen} aufschrift={aufschrift(e)} groesse={52} />
+          <div>
+            <span class="zeile"><strong>{e.name}</strong>{#if e.ziel}<span>{e.stand} von {e.ziel}</span>{/if}</span>
+            {#if e.ziel}<Stufenbalken art="linie" stand={e.stand!} ziel={e.ziel} />{/if}
             <small>{e.text}</small>
           </div>
         </li>
@@ -72,6 +91,7 @@
   /* Blaue Zeichen heben sich sonst kaum vom blauen Feld ab */
   .letzter :global(svg .blau) { stroke: var(--flaeche); stroke-width: 3px; }
   .leer { background: var(--flaeche); font-size: 17px; line-height: 1.4; }
+  .summe { margin: 4px 0 0; font-size: 16px; color: var(--text-2); }
   .fast-titel { margin: 24px 0 6px; }
   .fast li { display: flex; align-items: center; gap: 14px; min-height: 78px; }
   .fast li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }

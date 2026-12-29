@@ -38,7 +38,7 @@ export function erfolgFinden(id: string, auswertung: Auswertung, stammdaten: Sta
 export function erfolgsAnzeige(
   auswertung: Auswertung,
   stammdaten: Stammdaten
-): { zuletzt: ErfolgEintrag | null; fastGeschafft: ErfolgEintrag[]; erreicht: ErfolgEintrag[] } {
+): { zuletzt: ErfolgEintrag | null; fastGeschafft: ErfolgEintrag[]; offen: ErfolgEintrag[]; erreicht: ErfolgEintrag[] } {
   const erreicht = auswertung.freigeschaltet
     .map((f) => eintrag(f.id, f.am, auswertung, stammdaten))
     .filter((e) => e !== null)
@@ -47,12 +47,22 @@ export function erfolgsAnzeige(
 
   const fertig = new Set(auswertung.freigeschaltet.map((f) => f.id));
   const anteil = (e: ErfolgEintrag) => e.stand! / e.ziel!;
-  const fastGeschafft = stammdaten.erfolge
+  const offene = stammdaten.erfolge
     .filter((e) => e.regel.art !== 'jeKuerzel' && !fertig.has(e.id))
-    .map((e) => eintrag(e.id, null, auswertung, stammdaten)!)
+    .map((e) => eintrag(e.id, null, auswertung, stammdaten)!);
+  const fastGeschafft = offene
     .filter((e) => (e.ziel ?? 0) > 0) // ohne Heimatkreis hat „Alle Nachbarn“ kein Ziel
     .sort((a, b) => anteil(b) - anteil(a))
     .slice(0, 3);
 
-  return { zuletzt, fastGeschafft, erreicht };
+  const offen = offene.filter((e) => !fastGeschafft.some((f) => f.id === e.id));
+  // Erfolge je Kürzel stehen als ein Ziel da, mit dem Stand des häufigsten noch offenen Kürzels.
+  for (const erfolg of stammdaten.erfolge) {
+    if (erfolg.regel.art !== 'jeKuerzel') continue;
+    const { ziel } = erfolg.regel;
+    const stand = Math.max(0, ...Object.values(auswertung.zaehler).filter((n) => n < ziel));
+    offen.push({ id: erfolg.id, erfolg, name: 'Stammgast', text: `Ein Kennzeichen ${ziel}× sehen`, am: null, stand, ziel });
+  }
+
+  return { zuletzt, fastGeschafft, offen, erreicht };
 }
