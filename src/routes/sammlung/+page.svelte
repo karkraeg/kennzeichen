@@ -1,7 +1,7 @@
 <script module lang="ts">
   const FILTER = ['Alle', 'Gesammelt', 'Fehlt noch'] as const;
   // Bleibt erhalten, wenn man aus dem Steckbrief zurückkommt.
-  let gemerkt: { filter: (typeof FILTER)[number]; suche: string; nachPunkten: boolean } = { filter: 'Alle', suche: '', nachPunkten: false };
+  let gemerkt: { filter: (typeof FILTER)[number]; suche: string; nachPunkten: 'aus' | 'ab' | 'auf' } = { filter: 'Alle', suche: '', nachPunkten: 'aus' };
 </script>
 
 <script lang="ts">
@@ -16,6 +16,8 @@
   import Meldung from '#lib/ui/Meldung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
 
+  // Höchstens so viel bringen die ersten Funde; Wiedersehen zählt obendrauf und steht nur unter „Mehr“.
+  const moeglich = $derived(zustand.stammdaten!.kuerzel.reduce((s, k) => s + k.punkte, 0));
   let filter = $state(gemerkt.filter);
   let suche = $state(gemerkt.suche);
   let nachPunkten = $state(gemerkt.nachPunkten);
@@ -32,8 +34,14 @@
   });
   const offen = $derived(stamm.kuerzel.filter((k) => !zaehler[k.code]).sort((a, b) => a.code.localeCompare(b.code, 'de')));
   const liste = $derived(filter === 'Gesammelt' ? gesammelt : filter === 'Fehlt noch' ? offen : [...gesammelt, ...offen]);
-  // Die seltensten zuerst; das Sortieren ist stabil, deshalb vorher nach Kennzeichen.
-  const sortiert = $derived(nachPunkten ? [...liste].sort((a, b) => b.punkte - a.punkte || a.code.localeCompare(b.code, 'de')) : liste);
+  // Das Sortieren ist stabil, deshalb bei gleichen Punkten nach Kennzeichen.
+  const sortiert = $derived.by(() => {
+    if (nachPunkten === 'aus') return liste;
+    const richtung = nachPunkten === 'ab' ? -1 : 1;
+    return [...liste].sort((a, b) => richtung * (a.punkte - b.punkte) || a.code.localeCompare(b.code, 'de'));
+  });
+  /** aus → meiste Punkte zuerst → wenigste zuerst → aus */
+  const weiterSortieren = () => (nachPunkten = nachPunkten === 'aus' ? 'ab' : nachPunkten === 'ab' ? 'auf' : 'aus');
   const treffer = $derived(sammlungSuchen(suche, sortiert));
   // Je 8 Reihen ein Block, den der Browser außerhalb des Bildes weder setzt noch zeichnet.
   // Gemessen: flüssiger als `content-visibility` je Schild oder je Reihe.
@@ -42,7 +50,7 @@
 
   const zeile = $derived.by(() => {
     if (suche.trim()) return treffer.length ? `${zahl(treffer.length)} gefunden` : 'Nichts gefunden';
-    if (nachPunkten) return 'Die seltensten zuerst';
+    if (nachPunkten !== 'aus') return nachPunkten === 'ab' ? 'Die seltensten zuerst' : 'Die häufigsten zuerst';
     if (filter === 'Gesammelt') return 'So oft hast du sie gesehen';
     if (filter === 'Fehlt noch') return 'So viele Punkte bringt der erste Fund';
     return `${zahl(gesammelt.length)} gesammelt, ${zahl(offen.length)} noch offen`;
@@ -65,9 +73,10 @@
     {#each FILTER as f (f)}
       <Knopf art="filter" aktiv={filter === f} onclick={() => (filter = f)}>{f}</Knopf>
     {/each}
-    <Knopf art="filter" class="sortieren" aktiv={nachPunkten} onclick={() => (nachPunkten = !nachPunkten)}>⇅ Nach Punkten</Knopf>
+    <Knopf art="filter" class="sortieren" aktiv={nachPunkten !== 'aus'} onclick={weiterSortieren}>{nachPunkten === 'ab' ? '↓' : nachPunkten === 'auf' ? '↑' : '⇅'} Nach Punkten</Knopf>
   </div>
   <p class="anzahl" aria-live="polite">{zeile}</p>
+  <p class="stand-punkte"><strong>{zahl(gesammelt.reduce((s, k) => s + k.punkte, 0))} von {zahl(moeglich)}</strong> Punkten für neue Kennzeichen</p>
   {#if filter === 'Gesammelt' && !gesammelt.length}
     <div class="leer"><Meldung art="feld" href="/eintragen">Trag dein erstes Kennzeichen ein</Meldung></div>
   {/if}
@@ -81,7 +90,7 @@
             <Schild code={k.code} groesse="raster" {stufe} offen={!n} />
             <span class="stand">
               <strong>{n ? `${zahl(n)}×` : 'offen'}</strong>
-              <small>{n && !nachPunkten ? STUFEN_NAMEN[stufe ?? 0] : k.punkte === 1 ? '1 Punkt' : `${k.punkte} Punkte`}</small>
+              <small>{n && nachPunkten === 'aus' ? STUFEN_NAMEN[stufe ?? 0] : k.punkte === 1 ? '1 Punkt' : `${k.punkte} Punkte`}</small>
             </span>
           </a>
         {/each}
@@ -107,7 +116,8 @@
     .block { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   }
   .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .anzahl { margin: 16px 0 12px; color: var(--text-2); }
+  .anzahl { margin: 16px 0 0; color: var(--text-2); }
+  .stand-punkte { margin: 2px 0 12px; color: var(--text-2); }
   .leer { display: grid; margin-bottom: 16px; }
   .raster { display: flex; flex-direction: column; gap: 16px; }
   /* der Innenabstand lässt dem Fokusrahmen Platz, content-visibility schneidet sonst ab */

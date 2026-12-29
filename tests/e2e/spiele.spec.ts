@@ -91,5 +91,17 @@ test('Sammlung lässt sich nach Punkten sortieren', async ({ page }) => {
   const punkte = (await kacheln.locator('small').allTextContents()).map((t) => parseInt(t, 10));
   expect(punkte).toStrictEqual([...punkte].sort((a, b) => b - a));
   await knopf.click();
-  await expect(kacheln.first()).not.toContainText(`${punkte[0]} Punkte`);
+  await expect(page.getByText('Die häufigsten zuerst')).toBeVisible();
+  const auf = (await kacheln.locator('small').allTextContents()).map((t) => parseInt(t, 10));
+  expect(auf).toStrictEqual([...auf].sort((a, b) => a - b));
+  await knopf.click();
+  await expect(knopf).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('Hilfe ist von „Mehr“ aus erreichbar', async ({ page }) => {
+  await oeffnen(page);
+  await page.goto('/mehr');
+  await page.getByRole('link', { name: 'Kennzeichen erklärt' }).click({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Besondere Arten' })).toBeVisible();
+  await expect(page.getByText('Bundeswehr', { exact: true })).toBeVisible();
 });

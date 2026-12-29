@@ -25,6 +25,9 @@
   const fristen = new Map<string, ReturnType<typeof setTimeout>>();
 
   const eintraege = $derived(zustand.letzte.slice(0, 20));
+  const punkteWerte = $derived(new Map(zustand.stammdaten!.kuerzel.map((k) => [k.code, k.punkte])));
+  const moeglich = $derived([...punkteWerte.values()].reduce((s, p) => s + p, 0));
+  const ausNeuen = $derived(Object.keys(zustand.auswertung?.zaehler ?? {}).reduce((s, code) => s + (punkteWerte.get(code) ?? 0), 0));
   const mitOrten = $derived(zustand.letzte.some((s) => s.ort));
   const fundortAn = $derived(zustand.fundort !== 'aus');
   const wartend = $derived(
@@ -149,6 +152,8 @@
       <div><dt>{zustand.wartetAufNetz || !online ? 'Wartet auf Netz' : 'Noch zu übertragen'}</dt><dd>{wartend}</dd></div>
     {/if}
     <div><dt>Punkte</dt><dd>{zahl(zustand.auswertung?.punkte ?? 0)}</dd></div>
+    <div><dt>Neue Kennzeichen</dt><dd>{zahl(ausNeuen)} von {zahl(moeglich)}</dd></div>
+    <div><dt>Wiedergesehen</dt><dd>+{zahl((zustand.auswertung?.punkte ?? 0) - ausNeuen)}</dd></div>
   </dl>
 
   <div class="karte fundort">
@@ -164,6 +169,8 @@
   {#if mitOrten}
     <div class="links"><Knopf art="text" onclick={() => void fundorteLoeschen()}>Alle Fundorte löschen</Knopf></div>
   {/if}
+
+  <a class="karte hilfe" href="/hilfe">Kennzeichen erklärt<span aria-hidden="true">›</span></a>
 
   <h2 id="spiele">Spiele beim Eintragen</h2>
   <div class="karte"><SpieleEinstellungen /></div>
@@ -211,6 +218,7 @@
   }
   .karte { margin: 0; border-radius: 20px; background: var(--flaeche); }
   .punkte { padding: 14px 16px; }
+  .hilfe { display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-top: 12px; padding: 0 16px; color: var(--tinte); font-size: 17px; font-weight: 600; text-decoration: none; }
   dl { padding: 4px 16px; }
   dl div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; font-size: 17px; }
   dt { font-weight: 600; }
