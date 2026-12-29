@@ -16,8 +16,6 @@
 
   /** Gegen Doppeltippen, siehe docs/06-ui.md */
   const SPERRE_MS = 600;
-  /** Darunter rückt alles zusammen, damit die Tastatur darunter passt */
-  const KNAPP_PX = 700;
 
   let feld = $state<HTMLInputElement>();
   let eingabe = $state('');
@@ -25,7 +23,6 @@
   let gesperrt = $state(false);
   /** Spiele, die vor der Treffer-Ansicht noch laufen */
   let runde = $state.raw<readonly Spiel[]>([]);
-  let knapp = $state(false);
   let ansage = $state('');
   let fehler = $state(false);
   let laeuft = false;
@@ -124,15 +121,6 @@
 
   onMount(() => {
     const abmelden = zustand.eingabeseite();
-    const sicht = window.visualViewport;
-    const messen = () => {
-      const jetzt = (sicht?.height ?? window.innerHeight) < KNAPP_PX;
-      if (jetzt && !knapp) window.scrollTo(0, 0);
-      knapp = jetzt;
-    };
-    messen();
-    sicht?.addEventListener('resize', messen);
-
     // „Nochmal gesehen“ im Steckbrief: goto('/eintragen', { state: { nochmal: code } })
     const nochmal = (page.state as { nochmal?: unknown }).nochmal;
     if (typeof nochmal === 'string') {
@@ -145,7 +133,6 @@
     } else feld?.focus();
 
     return () => {
-      sicht?.removeEventListener('resize', messen);
       clearTimeout(uhr);
       abmelden();
     };
@@ -161,8 +148,24 @@
 {:else if treffer}
   <TrefferAnsicht {treffer} {stammdaten} {gesperrt} onNaechstes={naechstes} onRueckgaengig={() => void ruecknehmen()} onAnsage={(t) => (ansage = t)} />
 {:else}
-  <main class={{ knapp, gesperrt }}>
-    <div class="kopf"><Kopf titel="Was siehst du?" schliessen="/" /></div>
+  <main class={{ gesperrt }}>
+    <div class="kopf">
+      {#if ort}
+        <div class="ort">
+          <Knopf art="pille" disabled={ort.auslassen === undefined} onmousedown={behalteFokus} onclick={() => zustand.fundortAuslassen(ort.auslassen!)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z" /><circle cx="12" cy="9" r="2.500" /></svg>
+            {ort.text}
+            {#if ort.auslassen}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+              <span class="nur-vorlesen">weglassen</span>
+            {:else if ort.auslassen === false}
+              <span class="nur-vorlesen">, wieder zuschalten</span>
+            {/if}
+          </Knopf>
+        </div>
+      {/if}
+      <div class="zu"><Kopf titel="Was siehst du?" schliessen="/" /></div>
+    </div>
 
     <form onsubmit={absenden} novalidate>
       <label class="feld">
@@ -190,46 +193,33 @@
             <span class="stand">{v.zaehler ? `${v.zaehler}×` : 'neu'}</span>
           </button>
         {:else}
-          {#if eingabe}
-            <p role="status">Dieses Kennzeichen gibt es nicht.</p>
-          {:else if haeufig.length}
-            <div class="haeufig">
-              <h2>Oft gesehen: ein Tipp zählt weiter</h2>
-              <div class="vier">
-                {#each haeufig as k (k.code)}
-                  <Knopf art="kachel" onmousedown={behalteFokus} onclick={() => nochmalZaehlen(k.code)}>
-                    <span class="kc">{k.code}</span><span class="kn">{k.n}×</span><span class="nur-vorlesen">{k.name} noch einmal zählen</span>
-                  </Knopf>
-                {/each}
-              </div>
-            </div>
-          {/if}
+          {#if eingabe}<p role="status">Dieses Kennzeichen gibt es nicht.</p>{/if}
         {/each}
       </div>
 
-      <Knopf type="submit" groesse="gross" class="gesehen" disabled={!genau} onmousedown={behalteFokus}>
-        {genau ? `${genau.code} gesehen` : 'Kennzeichen fehlt noch'}
-      </Knopf>
-    </form>
+      {#if fehler}
+        <div class="fehler"><Meldung art="feld">Das konnte nicht gespeichert werden.</Meldung></div>
+      {/if}
 
-    {#if fehler}
-      <div class="fehler"><Meldung art="feld">Das konnte nicht gespeichert werden.</Meldung></div>
-    {/if}
-
-    {#if ort}
-      <div class="ort">
-        <Knopf art="pille" disabled={ort.auslassen === undefined} onmousedown={behalteFokus} onclick={() => zustand.fundortAuslassen(ort.auslassen!)}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z" /><circle cx="12" cy="9" r="2.500" /></svg>
-          {ort.text}
-          {#if ort.auslassen}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-            <span class="nur-vorlesen">weglassen</span>
-          {:else if ort.auslassen === false}
-            <span class="nur-vorlesen">, wieder zuschalten</span>
-          {/if}
+      <!-- Knopf und häufige Kürzel teilen sich den Platz direkt über der Tastatur -->
+      <div class="fuss">
+        <Knopf type="submit" groesse="gross" class="gesehen" disabled={!genau} onmousedown={behalteFokus}>
+          {genau ? `${genau.code} gesehen` : 'Kennzeichen fehlt noch'}
         </Knopf>
+        {#if !eingabe && haeufig.length}
+          <div class="haeufig">
+            <h2>Oft gesehen</h2>
+            <div class="vier">
+              {#each haeufig as k (k.code)}
+                <Knopf art="kachel" onmousedown={behalteFokus} onclick={() => nochmalZaehlen(k.code)}>
+                  <span class="kc">{k.code}</span><span class="kn">{k.n}×</span><span class="nur-vorlesen">{k.name} noch einmal zählen</span>
+                </Knopf>
+              {/each}
+            </div>
+          </div>
+        {/if}
       </div>
-    {/if}
+    </form>
 
     <div class="unten">
       <Tastatur {moeglich} loeschbar={!!eingabe} onTaste={(b) => setzen(eingabe + b)} onLoeschen={() => setzen(eingabe.slice(0, -1))} />
@@ -239,60 +229,54 @@
 
 <style>
   .nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  main {
-    display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelbgrund);
-    padding: 0 var(--rand);
-    padding-top: calc(12px + env(safe-area-inset-top));
-  }
-  form { display: flex; flex-direction: column; }
-  .feld { display: grid; margin-top: 8px; }
+  main { display: flex; flex-direction: column; min-height: 100dvh; background: var(--gelbgrund); padding: 0 var(--rand); padding-top: calc(8px + env(safe-area-inset-top)); }
+  .kopf { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+  .zu { margin-left: auto; }
+  .kopf :global(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ort { display: flex; min-width: 0; }
+  .ort :global(.knopf:disabled) { cursor: default; }
+  form { flex: 1; display: flex; flex-direction: column; }
+  .feld { display: grid; margin-top: 10px; }
+  .feld :global(.schild.eingabe) { height: clamp(92px, 17dvh, 148px); }
   input {
     flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; padding: 0; background: transparent; text-align: center;
-    font: 600 114px/1 var(--schrift-schild); letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinte);
+    font: 600 clamp(72px, 13dvh, 114px)/1 var(--schrift-schild); letter-spacing: 0.04em; text-transform: uppercase; color: var(--tinte);
   }
-  input::placeholder { color: color-mix(in srgb, var(--text-3) 75%, var(--flaeche)); }
-  /* Platz für mindestens zwei Zeilen, damit der Knopf beim Tippen nicht springt */
-  .vorschlaege { display: flex; flex-direction: column; min-height: 122px; margin-top: 16px; }
+  input::placeholder { color: color-mix(in srgb, var(--text-3) 45%, var(--flaeche)); }
+  .vorschlaege { display: flex; flex-direction: column; margin-top: 8px; }
   .vorschlag {
-    display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 4px; border: 0;
-    border-bottom: 1.5px solid color-mix(in srgb, var(--tinte) 18%, transparent); background: transparent; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 4px; border: 0;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--tinte) 14%, transparent); background: transparent; text-align: left; cursor: pointer;
   }
   .code { width: 58px; font: 600 27px/1 var(--schrift-schild); }
-  .wo { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; }
+  .wo { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 14px; line-height: 1.2; }
   .wo strong { font-size: 17px; font-weight: 600; }
   .wo > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .stand { font-size: 15px; font-weight: 600; }
   .vorschlaege p { margin: 14px 4px; font-size: 17px; line-height: 1.4; }
-  form :global(.knopf.gesehen) { margin-top: 12px; }
-  /* Unsichtbar, solange nichts passt. Der Platz bleibt, damit nichts springt. */
-  form :global(.knopf.gesehen:disabled) { opacity: 0; }
   .fehler { margin-top: 10px; }
   .fehler :global(.meldung) { background: var(--flaeche); }
-  .ort { display: flex; margin-top: 10px; }
-  .ort :global(.knopf:disabled) { cursor: default; }
-  /* Bleibt unten stehen, auch wenn die Seite höher ist als der Schirm */
-  .unten {
-    position: sticky; bottom: 0; margin: auto calc(-1 * var(--rand)) 0; padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
-    background: var(--gelbgrund);
-  }
-  .haeufig { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .fuss { display: grid; align-items: end; margin-top: auto; padding: 10px 0 14px; }
+  .fuss > :global(*) { grid-area: 1 / 1; min-width: 0; }
+  /* Unsichtbar, solange nichts passt. Der Platz bleibt, damit nichts springt. */
+  .fuss :global(.knopf.gesehen:disabled) { opacity: 0; pointer-events: none; }
+  .haeufig { display: flex; flex-direction: column; gap: 8px; }
+  h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-2); }
   .vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .kc { font: 600 30px/1 var(--schrift-schild); }
   .kn { font-size: 14px; font-weight: 500; }
   .gesperrt :global(.knopf.kachel), .gesperrt .unten { pointer-events: none; }
+  /* Eigene Fläche über die ganze Breite, bleibt unten stehen */
+  .unten {
+    position: sticky; bottom: 0; margin: 0 calc(-1 * var(--rand)); padding: 10px 3px calc(8px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0; background: var(--tastenfeld);
+  }
 
-  /* Niedriger Schirm: Feld, drei Vorschläge, Knopf und Ort in rund 330 px, darunter die Tastatur */
-  .knapp { position: relative; padding-top: calc(8px + env(safe-area-inset-top)); }
-  .knapp .kopf { position: absolute; z-index: 1; right: 12px; top: calc(22px + env(safe-area-inset-top)); }
-  .kopf :global(h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .knapp .feld { margin: 0 46px 0 0; }
-  .knapp :global(.schild.eingabe) { height: 72px; }
-  .knapp :global(.schild.eingabe .streifen) { width: 30px; padding-bottom: 6px; font-size: 16px; }
-  .knapp input { font-size: 58px; }
-  .knapp .vorschlaege { min-height: 88px; margin-top: 4px; }
-  .knapp .vorschlag { min-height: 44px; padding: 2px 4px; line-height: 1.15; }
-  .knapp .vorschlaege p { margin: 10px 4px; }
-  .knapp form :global(.knopf.gesehen) { height: 52px; margin-top: 6px; }
-  .knapp .ort { margin-top: 6px; }
+  /* Niedriger Schirm: Vorschläge und Knopf rücken zusammen */
+  @media (max-height: 699px) {
+    .vorschlaege { margin-top: 4px; }
+    .vorschlag { min-height: 44px; padding: 2px 4px; line-height: 1.15; }
+    .fuss { padding: 6px 0 8px; }
+    .fuss :global(.knopf.gesehen) { height: 52px; }
+  }
 </style>

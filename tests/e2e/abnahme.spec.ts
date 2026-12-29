@@ -407,13 +407,17 @@ for (const groesse of [{ width: 360, height: 640 }, { width: 430, height: 932 },
     await page.evaluate(() => localStorage.clear());
     await page.goto('/anmelden');
     await bild('anmelden');
-    // Tastatur offen: Feld und Knopf bleiben sichtbar
+    // Feld und Knopf bleiben über der eigenen Tastatur (A13)
     await anmelden(page);
     await page.goto('/eintragen');
     await expect(feld(page)).toBeFocused();
-    await page.setViewportSize({ width: groesse.width, height: Math.round(groesse.height * 0.53) });
     await feld(page).fill('M');
     await bild('eintragen-tastatur');
-    for (const l of [feld(page), gesehen(page)]) await expect(l).toBeInViewport({ ratio: 1 });
+    const oben = (await page.getByRole('group', { name: 'Tastatur' }).boundingBox())!.y;
+    for (const l of [feld(page), gesehen(page)]) {
+      await expect(l).toBeInViewport({ ratio: 1 });
+      const r = (await l.boundingBox())!;
+      expect(r.y + r.height).toBeLessThanOrEqual(oben);
+    }
   });
 }

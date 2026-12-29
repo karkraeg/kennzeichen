@@ -27,6 +27,8 @@
   --schrift-schild: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --rand: 20px;
   --leiste: 84px;
+  --tastenfeld: #cfdbe8;
+  --taste: #ffffff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -47,6 +49,8 @@
     --gruen: #4fc7a4;
     --gelbgrund: #1d1a0f;
     --blaugrund: #152a63;
+    --tastenfeld: #0b0f17;
+    --taste: #39445a;
   }
 }
 /* Nummernschilder und Abzeichen sind Gegenstände: Sie bleiben auch im Dunkeln hell. */

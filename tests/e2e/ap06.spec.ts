@@ -128,16 +128,17 @@ test('Häufige Kürzel erst ab vier, nach Zähler und Aktualität', async ({ pag
   await expect(titel(page)).toHaveText('Schon wieder Frankfurt am Main!');
 });
 
-for (const groesse of [{ width: 360, height: 340 }, { width: 390, height: 420 }]) {
+for (const groesse of [{ width: 360, height: 640 }, { width: 340, height: 660 }, { width: 375, height: 553 }]) {
   test(`Eingabe, Vorschläge und Knopf bleiben über der Tastatur (${groesse.width} × ${groesse.height})`, async ({ page }) => {
     await anmelden(page);
     await page.goto('/eintragen');
     await page.setViewportSize(groesse);
     await feld(page).fill('M');
+    const oben = (await page.getByRole('group', { name: 'Tastatur' }).boundingBox())!.y;
     for (const l of [feld(page), page.locator('button.vorschlag').last(), gesehen(page), page.getByRole('link', { name: 'Schließen' })]) {
       const r = (await l.boundingBox())!;
       expect(r.y).toBeGreaterThanOrEqual(0);
-      expect(r.y + r.height).toBeLessThanOrEqual(groesse.height);
+      expect(r.y + r.height).toBeLessThanOrEqual(oben);
     }
     await page.screenshot({ path: `test-results/ap06/tastatur-${groesse.width}.png` });
   });
