@@ -84,7 +84,7 @@
     font: 700 30px/1.1 var(--schrift-schild);
   }
   .erfolg { display: grid; margin-top: 12px; animation: stempel 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.25s backwards; }
-  @keyframes stempel { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } }
+  @keyframes stempel { from { transform: scale(0.3) rotate(-8deg); } }
   .stufe { margin-top: 28px; }
   .erfolg + .stufe { margin-top: 12px; }
   .paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; padding-top: 24px; }

@@ -86,7 +86,7 @@
    "zaehler": {
     "QLB": 1
    },
-   "punkte": 7,
+   "punkte": 10,
    "gesammelt": 1,
    "stufen": {
     "QLB": 1
@@ -185,7 +185,7 @@
    "zaehler": {
     "QLB": 2
    },
-   "punkte": 7,
+   "punkte": 10,
    "gesammelt": 1,
    "stufen": {
     "QLB": 1
@@ -284,7 +284,7 @@
    "zaehler": {
     "QLB": 2
    },
-   "punkte": 8,
+   "punkte": 11,
    "gesammelt": 1,
    "stufen": {
     "QLB": 1
@@ -405,7 +405,7 @@
    "zaehler": {
     "MO": 5
    },
-   "punkte": 5,
+   "punkte": 7,
    "gesammelt": 1,
    "stufen": {
     "MO": 2
@@ -688,7 +688,7 @@
    "zaehler": {
     "F": 25
    },
-   "punkte": 2,
+   "punkte": 4,
    "gesammelt": 1,
    "stufen": {
     "F": 3
@@ -799,7 +799,7 @@
    "zaehler": {
     "LE": 1
    },
-   "punkte": 15,
+   "punkte": 19,
    "gesammelt": 1,
    "stufen": {
     "LE": 1
@@ -903,7 +903,7 @@
     "M": 1,
     "BK": 1
    },
-   "punkte": 6,
+   "punkte": 8,
    "gesammelt": 2,
    "stufen": {
     "M": 1,
@@ -1016,7 +1016,7 @@
    "zaehler": {
     "OS": 3
    },
-   "punkte": 5,
+   "punkte": 7,
    "gesammelt": 1,
    "stufen": {
     "OS": 1
@@ -1141,7 +1141,7 @@
     "MEL": 1,
     "WTL": 1
    },
-   "punkte": 24,
+   "punkte": 35,
    "gesammelt": 4,
    "stufen": {
     "OS": 1,
@@ -1374,7 +1374,7 @@
     "MD": 1,
     "EF": 1
    },
-   "punkte": 48,
+   "punkte": 77,
    "gesammelt": 16,
    "stufen": {
     "FL": 1,
@@ -1593,7 +1593,7 @@
     "HF": 1,
     "MI": 1
    },
-   "punkte": 37,
+   "punkte": 57,
    "gesammelt": 9,
    "stufen": {
     "DH": 1,
@@ -1712,7 +1712,7 @@
    "zaehler": {
     "QLB": 1
    },
-   "punkte": 7,
+   "punkte": 10,
    "gesammelt": 1,
    "stufen": {
     "QLB": 1

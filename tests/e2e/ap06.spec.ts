@@ -51,7 +51,7 @@ test('Eintragen mit Eingabetaste, Überschriften, Erfolg und Rückgängig', asyn
   await expect(titel(page)).toHaveText('Neu in der Sammlung!');
   await expect(titel(page)).toBeFocused();
   await expect(page.getByText('Quedlinburg, Sachsen-Anhalt', { exact: true })).toBeVisible();
-  await expect(page.getByText('+7 Punkte', { exact: true })).toBeVisible();
+  await expect(page.getByText('+10 Punkte', { exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Erster Fund' })).toHaveAttribute('href', '/erfolge');
   await expect(page.locator('[aria-live="polite"]')).toContainText('Neu in der Sammlung! QLB');
 

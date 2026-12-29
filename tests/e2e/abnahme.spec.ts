@@ -66,13 +66,13 @@ async function zweitgeraet(browser: Browser, name: string) {
   return { context, page };
 }
 
-test('A1: QLB eintragen ist neu, +7 Punkte, 1 von 717 und Quedlinburg gelb', async ({ page }) => {
+test('A1: QLB eintragen ist neu, +10 Punkte, 1 von 717 und Quedlinburg gelb', async ({ page }) => {
   await anmelden(page);
   await page.goto('/eintragen');
   await feld(page).fill('QLB');
   await feld(page).press('Enter');
   await expect(titel(page)).toHaveText('Neu in der Sammlung!');
-  await expect(page.getByText('+7 Punkte', { exact: true })).toBeVisible();
+  await expect(page.getByText('+10 Punkte', { exact: true })).toBeVisible();
   await page.goto('/');
   await expect(titel(page)).toHaveText(/^1 von 717 Kennzeichen$/);
   const altkreise = await page.evaluate(async () => (await (await fetch('/daten/karte.json')).json()).altkreise);

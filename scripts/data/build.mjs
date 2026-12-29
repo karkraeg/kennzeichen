@@ -115,14 +115,21 @@ for (let i = 0; i < 60; i++) { const c = (lo + hi) / 2, s = kreise.reduce((x, k)
 const c = (lo + hi) / 2;
 const hauptJeKreis = new Map();
 for (const k of kuerzel) for (const a of k.kreise) if (istHauptIn(k.code, a)) hauptJeKreis.set(a, (hauptJeKreis.get(a) ?? 0) + 1);
-export const punkteFuer = (n, flotte) => (flotte ? 1 : Math.min(20, Math.max(1, Math.round(1 + 4 * Math.log10(1e6 / Math.max(1, n))))));
+// Punkte logarithmisch über die ganze Spanne: das häufigste Kennzeichen bringt 1, das seltenste 20.
+const bestaende = [];
+const punkteFuer = (n, flotte) => {
+  if (flotte) return 1;
+  const [min, max] = [Math.min(...bestaende), Math.max(...bestaende)];
+  return 1 + Math.round((19 * Math.log10(max / n)) / Math.log10(max / min));
+};
 for (const k of kuerzel) {
   const fix = bestandFix.get(k.code);
   const n = fix ? fix.n : k.kreise.reduce((s, a) => s + kreisBestand(a) * (istHauptIn(k.code, a) ? (1 - altAnteil(a, c)) / hauptJeKreis.get(a) : altAnteil(a, c) / altJeKreis.get(a)), 0);
   k.bestand = fix ? n : Math.round(n / 100) * 100;
   k.bestandArt = fix ? fix.art : 'geschaetzt';
-  k.punkte = punkteFuer(k.bestand, k.flotte);
 }
+bestaende.push(...kuerzel.filter((k) => !k.flotte).map((k) => k.bestand));
+for (const k of kuerzel) k.punkte = punkteFuer(k.bestand, k.flotte);
 kuerzel.sort((a, b) => a.code.localeCompare(b.code, 'de'));
 
 const hatKuerzel = new Map(kreise.map((k) => [k.id, []]));

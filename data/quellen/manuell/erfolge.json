@@ -10,7 +10,7 @@
   { "id": "kueste", "name": "Küstenkind", "text": "Kennzeichen an Nord- und Ostsee", "zeichen": "wellen", "regel": { "art": "kreise", "ziel": 10, "merkmal": "kueste" } },
   { "id": "alpen", "name": "Gipfelsturm", "text": "Kennzeichen aus den Alpen", "zeichen": "berg", "regel": { "art": "kreise", "ziel": 5, "ags": ["09776", "09780", "09777", "09180", "09173", "09182", "09187", "09189", "09172"] } },
   { "id": "grenze", "name": "Grenzgänger", "text": "Kreise an der Staatsgrenze", "zeichen": "schild", "regel": { "art": "kreise", "ziel": 20, "merkmal": "grenze" } },
-  { "id": "rar", "name": "Seltener Vogel", "text": "Ein Kennzeichen ab 10 Punkten", "zeichen": "raute", "aufschrift": "10+", "regel": { "art": "punktwert", "mindestens": 10, "ziel": 1 } },
+  { "id": "rar", "name": "Seltener Vogel", "text": "Ein Kennzeichen ab 12 Punkten", "zeichen": "raute", "aufschrift": "12+", "regel": { "art": "punktwert", "mindestens": 12, "ziel": 1 } },
   { "id": "land-komplett", "name": "Landesmeister", "text": "Alle Kennzeichen eines Flächenlands", "zeichen": "achteck", "regel": { "art": "landKomplett", "ausser": ["BE", "HH", "HB"] } },
   { "id": "stammgast", "name": "Stammgast {name}", "text": "{code} schon {n}× gesehen", "zeichen": "raute", "aufschrift": "25×", "regel": { "art": "jeKuerzel", "ziel": 25 } }
 ]

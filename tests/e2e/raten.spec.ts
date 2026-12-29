@@ -6,7 +6,7 @@ test('Punkte werden im Steckbrief und unter Mehr erklärt', async ({ page }) => 
   await page.route('**/api/**', (r) => r.abort());
   await page.addInitScript(() => localStorage.setItem('konto', JSON.stringify({ id: 5, name: 'test', heimat: '03404' })));
   await page.goto('/steckbrief?k=QLB');
-  await page.getByRole('button', { name: 'Warum 7 Punkte?' }).click({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Warum 10 Punkte?' }).click({ timeout: 30_000 });
   await expect(page.getByText('Je seltener ein Kennzeichen')).toBeVisible();
   await page.goto('/mehr');
   await expect(page.getByRole('heading', { name: 'So gibt es Punkte' })).toBeVisible();

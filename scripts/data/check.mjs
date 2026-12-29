@@ -37,7 +37,7 @@ assert.equal(kreiseVon('M'), '09162,09184');
 assert.equal(kreiseVon('QLB'), '15085');
 assert.equal(kreiseVon('BK'), '08119,08127,15083');
 assert.equal(K.get('QLB').altkreis, 'Quedlinburg');
-assert.deepEqual(['MO', 'QLB', 'GRI', 'LE', 'WI'].map((c) => K.get(c).punkte), [5, 7, 13, 15, 1]);
+assert.deepEqual(['MO', 'QLB', 'GRI', 'LE', 'WI'].map((c) => K.get(c).punkte), [7, 10, 17, 19, 1]);
 const summe = kuerzel.reduce((s, k) => s + k.bestand, 0);
 assert.ok(Math.abs(summe / 61341244 - 1) < 0.02, `Bestand passt zum Bundeswert: ${summe}`);
 for (const e of erfolge) for (const a of e.regel.ags ?? []) assert.ok(A.has(a), `${e.id}: ${a}`);
