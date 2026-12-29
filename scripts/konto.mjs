@@ -35,6 +35,7 @@ if (befehl === 'liste') {
   const n = db.transaction(() => {
     const r = db.prepare('UPDATE konto SET kennwort = ? WHERE name = ?').run(h, name);
     db.prepare('DELETE FROM sitzung WHERE konto_id = (SELECT id FROM konto WHERE name = ?)').run(name);
+    db.prepare('DELETE FROM einladung WHERE konto_id = (SELECT id FROM konto WHERE name = ?)').run(name);
     return r.changes;
   })();
   console.log(n ? 'Kennwort geändert, alle Geräte abgemeldet' : 'Konto nicht gefunden');

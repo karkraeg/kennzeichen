@@ -4,7 +4,7 @@ import { abgelaufeneLoeschen, sitzungLesen } from '#lib/server/auth.ts';
 import { db } from '#lib/server/db.ts';
 import { cookieSetzen, fehler, tokenLesen } from '#lib/server/http.ts';
 
-const OHNE_SITZUNG = new Set(['/api/health', '/api/anmelden']);
+const OHNE_SITZUNG = new Set(['/api/health', '/api/anmelden', '/api/einladung/annehmen']);
 const NUR_LESEND = new Set(['GET', 'HEAD', 'OPTIONS']);
 const TAG_MS = 24 * 60 * 60 * 1000;
 let naechstesAufraeumen = 0;

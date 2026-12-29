@@ -4,7 +4,7 @@ import { oeffnen } from '../../src/lib/server/db.ts';
 test('Migrationen laufen und sind wiederholbar', () => {
   const d = oeffnen(':memory:');
   expect(d.prepare("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name IN ('konto','sitzung','sichtung','satz')").pluck().get()).toBe(4);
-  expect(d.prepare('SELECT count(*) FROM migration').pluck().get()).toBe(1);
+  expect(d.prepare('SELECT count(*) FROM migration').pluck().get()).toBe(2);
 });
 
 test('Sichtung verlangt gültigen Tag und bekanntes Konto', () => {

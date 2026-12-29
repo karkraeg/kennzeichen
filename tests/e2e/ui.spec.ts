@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
 test.setTimeout(120_000);
 
-const SEITEN = ['/', '/sammlung', '/erfolge', '/satzspiel', '/raten', '/mehr', '/hilfe', '/steckbrief?k=QLB', '/eintragen', '/anmelden'];
+const SEITEN = ['/', '/sammlung', '/erfolge', '/satzspiel', '/raten', '/mehr', '/hilfe', '/steckbrief?k=QLB', '/eintragen', '/anmelden', '/einladung#abcdefghijklmnopqrstuvwxyz'];
 
 const karteDa = (page: Page) => expect(page.locator('.karte path[data-ags]')).toHaveCount(401, { timeout: 30_000 });
 

@@ -392,18 +392,27 @@ export class Zustand {
     return this.#ort.eingabeseite();
   }
 
-  async anmelden(name: string, kennwort: string): Promise<Anmeldeergebnis> {
+  anmelden(name: string, kennwort: string): Promise<Anmeldeergebnis> {
+    return this.#anmeldenMit('/api/anmelden', { name, kennwort }, 'Name oder Kennwort stimmt nicht.');
+  }
+
+  /** Anmeldung mit dem Token aus einem QR-Code, ohne Name und Kennwort. */
+  einladungAnnehmen(token: string): Promise<Anmeldeergebnis> {
+    return this.#anmeldenMit('/api/einladung/annehmen', { token }, 'Die Einladung gilt nicht mehr. Bitte um einen neuen Code.');
+  }
+
+  async #anmeldenMit(pfad: string, rumpf: object, falsch: string): Promise<Anmeldeergebnis> {
     const netzfehler: Anmeldeergebnis = { ok: false, fehler: 'netz', text: 'Zum Anmelden braucht die App Netz.' };
     // Unter der Sync-Sperre: Während das Cookie wechselt, überträgt kein Tab.
     const ergebnis = await this.#u.sperre(async (): Promise<Anmeldeergebnis> => {
       try {
-        const a = await this.#u.netz('/api/anmelden', {
+        const a = await this.#u.netz(pfad, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ name, kennwort }),
+          body: JSON.stringify(rumpf),
           signal: AbortSignal.timeout(ZEITLIMIT_MS)
         });
-        if (a.status === 401) return { ok: false, fehler: 'falsche_anmeldung', text: 'Name oder Kennwort stimmt nicht.' };
+        if (a.status === 401) return { ok: false, fehler: 'falsche_anmeldung', text: falsch };
         if (a.status === 429) return { ok: false, fehler: 'zu_viele_versuche', text: 'Zu viele Versuche. Bitte später noch einmal probieren.' };
         if (!a.ok) return netzfehler;
         this.#u.ablage.setItem('konto', JSON.stringify(Konto.parse(await a.json())));

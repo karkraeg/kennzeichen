@@ -1,13 +1,32 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { einladungsToken } from '#lib/client/einladung.ts';
   import { zustand } from '#lib/client/zustand.svelte.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
+  import Scanner from '#lib/ui/Scanner.svelte';
   import Schild from '#lib/ui/Schild.svelte';
 
   let name = $state('');
   let kennwort = $state('');
   let fehler = $state('');
   let laeuft = $state(false);
+  let scannt = $state(false);
+
+  function gescannt(text: string): boolean {
+    const token = einladungsToken(text, location.origin);
+    if (!token) return false;
+    scannt = false;
+    void zustand.einladungAnnehmen(token).then(async (ergebnis) => {
+      if (ergebnis.ok) await goto('/', { replace: true });
+      else fehler = ergebnis.text;
+    });
+    return true;
+  }
+
+  function ohneKamera() {
+    scannt = false;
+    fehler = 'Die Kamera geht nicht. Bitte erlaube sie oder melde dich mit Name und Kennwort an.';
+  }
 
   async function anmelden(e: SubmitEvent) {
     e.preventDefault();
@@ -39,6 +58,8 @@
     <Knopf type="submit" groesse="gross" class="los" disabled={laeuft}>Anmelden</Knopf>
   </form>
   <p role="alert" class="fehler">{fehler}</p>
+  {#if scannt}<Scanner gefunden={gescannt} fehlt={ohneKamera} />{/if}
+  <Knopf art="rand" class="scannen" onclick={() => { fehler = ''; scannt = !scannt; }}>{scannt ? 'Abbrechen' : 'Einladung scannen'}</Knopf>
   <p>Danach bleibt dieses Handy angemeldet.</p>
 </main>
 
@@ -56,4 +77,5 @@
   p { margin: 16px 0 0; font-size: 16px; line-height: 1.4; }
   .fehler { font-weight: 600; }
   .fehler:empty { margin: 0; }
+  main :global(.knopf.scannen) { margin-top: 16px; }
 </style>

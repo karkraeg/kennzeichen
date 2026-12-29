@@ -20,6 +20,7 @@ export const SyncAntwort = z.object({
 });
 
 export const Anmeldung = z.object({ name: z.string().trim().min(2).max(40), kennwort: z.string().min(1).max(200) });
+export const EinladungAnnehmen = z.object({ token: z.string().min(20).max(100) });
 export const Konto = z.object({ id: z.number().int(), name: z.string(), heimat: z.string().length(5) });
 
 export const FEHLER = ['ungueltig', 'nicht_angemeldet', 'zu_viele_versuche', 'falsche_anmeldung', 'zu_gross', 'intern'] as const;

@@ -19,7 +19,7 @@
   let { children } = $props();
   let gestartet = $state(false);
 
-  const anmeldung = $derived(page.url.pathname === '/anmelden');
+  const anmeldung = $derived(['/anmelden', '/einladung'].includes(page.url.pathname));
 
   // Unten nur auf Seiten mit Leiste: Anderswo läge der Hinweis über Knöpfen, und Neuladen träfe eine Eingabe.
   const MIT_LEISTE = new Set(['/', '/sammlung', '/erfolge', '/satzspiel', '/raten']);

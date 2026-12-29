@@ -6,6 +6,7 @@
   import { uhrzeit, lokalerTag, zahl, relativeZeit, zeitpunkt } from '#lib/domain/format.ts';
   import Knopf from '#lib/ui/Knopf.svelte';
   import Kopf from '#lib/ui/Kopf.svelte';
+  import Mitsammeln from '#lib/ui/Mitsammeln.svelte';
   import PunkteErklaerung from '#lib/ui/PunkteErklaerung.svelte';
   import Schild from '#lib/ui/Schild.svelte';
   import SpieleEinstellungen from '#lib/ui/SpieleEinstellungen.svelte';
@@ -172,6 +173,9 @@
 
   <a class="karte hilfe" href="/hilfe">Kennzeichen erklärt<span aria-hidden="true">›</span></a>
 
+  <h2>Mitsammeln</h2>
+  <div class="karte mitsammeln"><Mitsammeln /></div>
+
   <h2 id="spiele">Spiele beim Eintragen</h2>
   <div class="karte"><SpieleEinstellungen /></div>
 
@@ -218,6 +222,7 @@
   }
   .karte { margin: 0; border-radius: 20px; background: var(--flaeche); }
   .punkte { padding: 14px 16px; }
+  .mitsammeln { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; }
   .hilfe { display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-top: 12px; padding: 0 16px; color: var(--tinte); font-size: 17px; font-weight: 600; text-decoration: none; }
   dl { padding: 4px 16px; }
   dl div { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; font-size: 17px; }

@@ -6,6 +6,7 @@ export type Konto = { id: number; name: string; heimat: string };
 
 const TAG_MS = 24 * 60 * 60 * 1000;
 export const LAUFZEIT_MS = 180 * TAG_MS;
+export const EINLADUNG_MS = 10 * 60 * 1000;
 
 // Fester Schein-Hash mit denselben Kosten wie echte: Ein unbekannter Name dauert so lange wie ein falsches Kennwort.
 const SCHEIN_HASH = `scrypt$32768$8$1$${'A'.repeat(22)}$${'A'.repeat(43)}`;
@@ -65,4 +66,26 @@ export function sitzungLoeschen(db: Database.Database, token: string): void {
 
 export function abgelaufeneLoeschen(db: Database.Database, jetzt: number): number {
   return db.prepare('DELETE FROM sitzung WHERE ablauf <= ?').run(jetzt).changes;
+}
+
+/** Ein Token für den QR-Code: Wer es einlöst, ist im Konto angemeldet. Gilt einmal; eine neue ersetzt die alte. */
+export function einladungAnlegen(db: Database.Database, kontoId: number, jetzt: number): string {
+  const token = randomBytes(32).toString('base64url');
+  db.prepare('DELETE FROM einladung WHERE konto_id = ? OR ablauf <= ?').run(kontoId, jetzt);
+  db.prepare('INSERT INTO einladung (token_hash, konto_id, ablauf) VALUES (?, ?, ?)').run(tokenHash(token), kontoId, jetzt + EINLADUNG_MS);
+  return token;
+}
+
+export function einladungEinloesen(db: Database.Database, token: string, jetzt: number): Konto | null {
+  // Löschen und Lesen in einem Schritt: Zwei gleichzeitige Anfragen bekommen nur eine Anmeldung.
+  const zeile = db.prepare('DELETE FROM einladung WHERE token_hash = ? AND ablauf > ? RETURNING konto_id').get(tokenHash(token), jetzt) as
+    | { konto_id: number }
+    | undefined;
+  return zeile ? kontoLesen(db, zeile.konto_id) : null;
+}
+
+/** Meldet alle Geräte des Kontos außer dem mit diesem Token ab, auch offene Einladungen verfallen. */
+export function andereAbmelden(db: Database.Database, kontoId: number, token: string): number {
+  db.prepare('DELETE FROM einladung WHERE konto_id = ?').run(kontoId);
+  return db.prepare('DELETE FROM sitzung WHERE konto_id = ? AND token_hash <> ?').run(kontoId, tokenHash(token)).changes;
 }
